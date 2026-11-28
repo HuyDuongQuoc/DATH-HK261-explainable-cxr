@@ -19,13 +19,19 @@ import pandas as pd
 
 ARCH_LABELS = {
     "resnet50": "ResNet-50",
+    "resnet50_dilated": "ResNet-50 (dilated)",
     "densenet121": "DenseNet-121",
     "vit_b_16_gap": "ViT-B/16 (GAP)",
+    "vit_b_16": "ViT-B/16 (CLS)",
 }
+
+BASELINE_VARIANT = "baseline"
 
 LOC_FOLDERS = {
     ("test", "gradcam"): ["loc_test_gradcam", "loc_test"],
     ("test", "occlusion"): ["loc_test_occlusion"],
+    ("test", "chefer"): ["loc_test_chefer"],
+    ("test", "rollout"): ["loc_test_rollout"],
     ("val", "gradcam"): ["loc"],
 }
 
@@ -36,24 +42,45 @@ def _read_json(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
-def run_info(run_dir):
-    """Model, lambda (0 when L_loc is off), seed and loss of a run, read from its saved config."""
+def run_info(run_dir, source=None):
+    """
+    Model, lambda (0 when L_loc is off), L_loc variant, seed, source and loss of a run,
+    read from its saved config.
+
+    model: the model name, with "_dilated" appended for a ResNet-50 with a dilated
+        layer4 (14x14 CAM), so dilated runs are only paired with dilated runs.
+    variant: "<mask>-<activation>" of L_loc (union-softplus is the paper default);
+        "baseline" when L_loc is off.
+    source: where the run was trained (e.g. "modal", "local"). Pairs never mix
+        sources. Taken from the argument, else config["run_source"], else "default".
+    """
     run_dir = Path(run_dir)
     config = _read_json(run_dir / "res" / "config.json") or _read_json(run_dir / "config.json")
     if config is None:
         return None
     loc = config.get("localization_loss", {})
     lam = float(loc.get("lambda_loc", 0.0)) if loc.get("enabled") else 0.0
+    variant = (
+        f"{loc.get('mask', 'union')}-{loc.get('activation', 'softplus')}" if lam > 0
+        else BASELINE_VARIANT
+    )
     seed = config.get("seed")
     if seed is None:
         match = SEED_PATTERN.search(run_dir.name)
         seed = int(match.group(1)) if match else None
+    model = config["model"]["name"]
+    dilated = bool(config["model"].get("dilate_last_stage", False))
+    if dilated:
+        model = f"{model}_dilated"
     return {
         "run": run_dir.name,
-        "model": config["model"]["name"],
-        "arch": ARCH_LABELS.get(config["model"]["name"], config["model"]["name"]),
+        "model": model,
+        "arch": ARCH_LABELS.get(model, model),
         "lambda": lam,
+        "variant": variant,
+        "dilated": dilated,
         "seed": seed,
+        "source": source or config.get("run_source") or "default",
         "loss": json.dumps(config.get("training", {}).get("loss", {}), sort_keys=True),
     }
 
@@ -111,15 +138,34 @@ def predictions_path(run_dir, split="test"):
     return next((p for p in candidates if p.is_file()), None)
 
 
-def collect_runs(root, pattern="*"):
+def parse_root(spec):
+    """"label=path" -> (path, label); a bare path has no label."""
+    if "=" in spec and not Path(spec).exists():
+        label, path = spec.split("=", 1)
+        return path, label
+    return spec, None
+
+
+def collect_runs(roots, pattern="*"):
+    """
+    Runs found in one or more roots. Each root may be "label=path"; the label becomes
+    the run's source, so runs from different roots (e.g. Modal vs local GPU) are never paired.
+    """
+    if isinstance(roots, (str, Path)):
+        roots = [roots]
     infos = []
-    for run_dir in sorted(Path(root).glob(pattern)):
-        if run_dir.is_dir():
-            info = run_info(run_dir)
-            if info is not None:
-                info["path"] = str(run_dir)
-                infos.append(info)
-    return pd.DataFrame(infos)
+    for spec in roots:
+        root, label = parse_root(str(spec))
+        for run_dir in sorted(Path(root).glob(pattern)):
+            if run_dir.is_dir():
+                info = run_info(run_dir, source=label)
+                if info is not None:
+                    info["path"] = str(run_dir)
+                    infos.append(info)
+    runs = pd.DataFrame(infos)
+    if not runs.empty and runs.duplicated(["source", "run"]).any():
+        raise ValueError("Duplicate run names within one source")
+    return runs
 
 
 def long_table(runs, split="test", method="gradcam"):
@@ -132,8 +178,8 @@ def long_table(runs, split="test", method="gradcam"):
             missing.append(info["run"])
             continue
         merged = cls.merge(loc, on="finding", how="inner")
-        for key in ("run", "model", "arch", "lambda", "seed"):
-            merged[key] = info[key]
+        for key in ("run", "model", "arch", "lambda", "variant", "seed", "source"):
+            merged[key] = info.get(key)
         frames.append(merged)
     table = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     return table, missing

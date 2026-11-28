@@ -1,0 +1,280 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Beyond Classification: Evaluating Localization and Spatial Supervision in Chest Radiographs}
+\author{
+\IEEEauthorblockN{Huy Duong Quoc}
+\IEEEauthorblockA{\footnotesize
+\textit{Faculty of Computer Science} \\
+\textit{and Engineering} \\
+\textit{HCMUT, VNU-HCM} \\
+Ho Chi Minh City, Vietnam \\
+huy.duongkhmtclc@hcmut.edu.vn}
+\and
+\IEEEauthorblockN{Bao Quach Gia}
+\IEEEauthorblockA{\footnotesize
+\textit{Faculty of Computer Science} \\
+\textit{and Engineering} \\
+\textit{HCMUT, VNU-HCM} \\
+Ho Chi Minh City, Vietnam \\
+bao.quach24hcmut@hcmut.edu.vn}
+\and
+\IEEEauthorblockN{Tho Thanh Quan}
+\IEEEauthorblockA{\footnotesize
+\textit{Faculty of Computer Science} \\
+\textit{and Engineering} \\
+\textit{HCMUT, VNU-HCM} \\
+Ho Chi Minh City, Vietnam \\
+qttho@hcmut.edu.vn}
+}
+
+\maketitle
+
+\begin{abstract}
+A chest X-ray classifier can correctly identify an abnormality even when its heatmap highlights a region outside the radiologist’s annotation. We ask two questions on the 14 thoracic findings of VinDr-CXR, using the official 3,000-image test set and its 2,053 box-annotated positive image--finding pairs. First, does the backbone with better discrimination also localize better? Second, does a loss that rewards class-activation energy inside the boxes improve localization, and at what cost to discrimination? We train ResNet-50, DenseNet-121, and a Vision Transformer with a patch-pooling head (ViT-GAP), each with two seeds, and score Grad-CAM and occlusion maps by Pointing Game, energy inside the box (EIB), and IoU. Within each finding, the AUROC ranking of the baseline runs is unrelated to their occlusion localization (mean Spearman 0.01, 95\% CI $-0.29$ to 0.30). The location-aware loss raises occlusion EIB by 0.009 to 0.042 in all six backbone--seed pairs and does not lower macro-AUROC ($+0.007$ to $+0.047$). Grad-CAM gains are about five times larger, but the loss optimizes the same map, so we treat them as an upper bound. Even after guidance, occlusion EIB stays at or below an image-independent anatomical prior (0.147), which shows how far these explanations remain from the annotations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Chest radiography, multi-label classification, Grad-CAM, weakly supervised localization, bounding-box supervision
+\end{IEEEkeywords}
+
+\section{Introduction}
+A chest radiograph can show both a pneumothorax and the drain placed to treat it. Either may help a classifier predict the same image-level label. In an audit of ChestX-ray14, Oakden-Rayner et al.~\cite{oakden2020} found that a pneumothorax classifier achieved an area under the receiver operating characteristic curve (AUROC) of 0.87 overall. Its AUROC was 0.94 for cases with a chest drain and 0.77 for those without one. The overall AUROC conceals this difference and gives no indication of where the model places the abnormality.
+
+Radiologist annotations provide a spatial reference against which to evaluate a classifier's heatmap. Gradient-weighted class activation mapping (Grad-CAM)~\cite{selvaraju2017} makes this comparison possible, although the extent of agreement depends on the finding and on how localization is measured~\cite{saporta2022}. A heatmap can peak inside a small annotated region while assigning most of its activation elsewhere. Conversely, a broad response can place considerable activation inside a large box while extending well beyond its boundaries. Agreement with a box thus measures a specific property of the explanation and, by itself, cannot establish which features caused a prediction.
+
+VinDr-CXR provides a setting in which to study both outcomes for the same findings~\cite{nguyen2022}. The published test set contains 309 cases of cardiomegaly and 18 of pneumothorax. Pooling all annotated cases would give common findings greater weight, even if architecture rankings differed for rarer findings. We therefore frame our comparison at the level of each of the 14 target findings.
+
+We study two research questions.
+\begin{itemize}
+\item \textbf{RQ1.} Within a finding, does the backbone with higher image-level discrimination (AUROC, AP) also produce better-localized explanations?
+\item \textbf{RQ2.} Does adding a location-aware loss $\lambda\mathcal{L}_{\mathrm{loc}}$ to the classification loss improve localization, and does it reduce discrimination?
+\end{itemize}
+Prior work reports either a weak association between confidence and heatmap overlap across predictions~\cite{saporta2022} or the effect of box supervision on a single model~\cite{li2018,lanfredi2023}. It does not tell a practitioner whether choosing the more accurate backbone also buys better explanations for a given finding, nor whether box guidance helps when the explanation is measured by a method that the loss does not optimize. Our contributions are:
+\begin{enumerate}
+\item A per-finding protocol on VinDr-CXR that scores all models on the same 2,053 positive image--finding pairs of the official test set, including missed findings, and compares explanations with two references: the uniform-energy level and an image-independent anatomical prior.
+\item Evidence for RQ1 that, within findings, the classification ranking of ResNet-50 and DenseNet-121 runs does not predict their occlusion localization.
+\item A matched evaluation of an in-box energy loss on three backbones (two CNNs and ViT-GAP) and two seeds. Localization is judged by occlusion, which the loss does not optimize, as well as by Grad-CAM, which it does.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Deep Learning for Chest X-ray Classification}
+CheXpert~\cite{irvin2019} established a benchmark for multi-label classification using 224,316 radiographs from 65,240 patients. Its report labeler retained uncertain observations, and the most effective way to use those labels during training varied by finding. VinDr-CXR~\cite{nguyen2022} complements report-derived labels with radiologist-drawn boxes and a test set annotated by consensus. Pham et al.~\cite{pham2022} paired a classifier with a lesion detector and reported a mean AUROC of 0.967 across six image-level diagnoses. Across 14 lesion types, the detector reached 80.2\% sensitivity at one false positive per scan. These endpoints evaluate two separate networks and leave open how accurately the classifier's own heatmaps localize each finding.
+
+\subsection{Explainability and Localization in Chest X-rays}
+Grad-CAM~\cite{selvaraju2017} weights convolutional feature maps by the gradients of a target class score to produce a coarse spatial explanation. On chest radiographs, Saporta et al.~\cite{saporta2022} evaluated seven saliency methods against radiologist annotations. Across ten findings, the pooled Spearman correlation between model confidence and heatmap intersection over union (IoU) was 0.285 (95\% CI, 0.248--0.322). That association concerns confidence on individual predictions. Our comparison asks whether the model that ranks first on discrimination also ranks first on localization for the same finding. Santos et al.~\cite{santos2025} identified a further complication in experiments including VinDr-CXR. Large receptive fields can disperse spatial information before the final feature maps are upsampled, weakening the correspondence between a highlighted location and the underlying image region.
+
+\subsection{Bounding-Box-Guided and Location-Aware Learning}
+Li et al.~\cite{li2018} used image labels and a limited set of bounding boxes to train a single network for thoracic disease classification and localization. Bigolin Lanfredi et al.~\cite{lanfredi2023} quantified how differently the two tasks can respond to supervision. Adding radiologist-drawn ellipses increased test IoU from 0.201 to 0.335, while classification AUROC changed from 0.767 to 0.765. On natural images, Rao et al.~\cite{rao2023} found that rewarding attribution energy inside boxes favored energy concentration, whereas a pixelwise L1 loss generally favored IoU. We therefore assess box-guided learning by measuring overlap with the annotated boxes, whether the heatmap peak falls inside a box (Pointing Game), and the fraction of heatmap energy inside the boxes.
+
+\section{Proposed Methodology}
+
+\subsection{Overall Framework}
+Given a frontal chest radiograph $x_i$, the classifier produces 14 logits $z_{ic}$ and an independent probability $p_{ic}=\sigma(z_{ic})$ for each thoracic finding $c$. Figure~\ref{fig:framework} shows how the same annotations support two distinct comparisons. First, we rank architectures by image-level discrimination and by agreement between their class-specific explanations and radiologists' boxes. Second, we compare models with the same backbone trained with classification loss alone ($\lambda=0$) or with additional spatial supervision ($\lambda>0$). Boxes enter the training objective and the evaluation of localization. Inference requires only the radiograph.
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{paper/methodology-framework.png}{
+\includegraphics[width=0.9\columnwidth]{paper/methodology-framework.png}
+}{
+\includegraphics[width=0.9\columnwidth]{methodology-framework.png}
+}
+\caption{Training and evaluation paths. The frozen models predict from images alone. Test masks enter only when scoring explanations.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Data Processing and Annotation Consensus}
+Three radiologists independently annotated each development image in VinDr-CXR~\cite{nguyen2022}. Let $v_{irc}$ indicate whether reader $r$ marked finding $c$ on image $i$. Each reader casts one vote per finding, irrespective of the number of boxes. We set the target by majority vote:
+\begin{equation}
+y_{ic}=\mathbb{1} \left[\sum_{r=1}^{3}v_{irc}\geq 2\right].
+\end{equation}
+An image labeled \emph{No finding} has a 14-element all-zero target. An all-zero consensus vector can also arise when individual readers mark findings that do not reach majority agreement.
+
+For spatial supervision, we first combine all boxes from one reader for one finding into a binary union mask $B_{irc}$. At pixel $s$, the soft target records the fraction of readers covering that pixel, and the union target records coverage by any reader:
+\begin{equation}
+\begin{aligned}
+S_{ics}&=\frac{1}{3}\sum_{r=1}^{3}B_{ircs}, \\
+U_{ics}&=\mathbb{1}\left[\sum_{r=1}^{3}B_{ircs}>0\right].
+\end{aligned}
+\end{equation}
+We convert each source JPG to grayscale, resize it bilinearly to $224\times224$, repeat the single channel three times, and normalize the channels using the ImageNet means and standard deviations. We resize soft masks by area interpolation. The binary union retains any positive area coverage, and the majority mask retains pixels with resized soft agreement strictly above 0.5. Spatial supervision requires a positive consensus label and a nonempty mask for the selected target. Two readers can agree that a finding is present while drawing disjoint boxes. Such a case remains eligible for classification and union supervision but has no majority-mask target. The held-out annotations store the adjudicated consensus under one identifier~\cite{nguyen2022}. We use the supplied labels and binary resized masks directly.
+
+\subsection{Classification Backbones}
+We replace the original heads of ImageNet-pretrained ResNet-50~\cite{he2016}, DenseNet-121~\cite{huang2017}, and ViT-B/16~\cite{dosovitskiy2021} with 14-output linear classifiers. The two convolutional neural networks (CNNs) pool a $7\times7$ feature grid by global average pooling (GAP). Applying the same linear head at each spatial position yields a class activation map (CAM)~\cite{zhou2016} whose spatial mean, including the head bias, equals the class logit.
+
+The standard ViT head reads the final classification (CLS) token, so its class score is not a function of a spatial map and the loss below cannot be applied to it. We therefore use a ViT-GAP variant: the ImageNet ViT-B/16 encoder is unchanged, including the CLS token, but the classifier is applied to each of the 196 final patch tokens and the per-patch logits are averaged. This yields a $14\times14$ CAM with the same property as in the CNNs. Both the $\lambda=0$ control and the guided model use this head, so the RQ2 comparison is matched.
+
+\subsection{Grad-CAM-Based Visual Explanation}
+For a target logit $z_c$ and feature tensor $F$ with spatial dimensions $h\times w$, Grad-CAM~\cite{selvaraju2017} averages the gradient within each channel and constructs a class-specific map:
+\begin{equation}
+\begin{aligned}
+\alpha_k^c&=\frac{1}{hw}\sum_s\frac{\partial z_c}{\partial F_{ks}}, \\
+H_{cs}&=\operatorname{ReLU}\left(\sum_k\alpha_k^cF_{ks}\right).
+\end{aligned}
+\end{equation}
+We use the final ResNet stage, the final DenseNet feature representation, and the final ViT-GAP patch tokens reshaped to $14\times14$. Each heatmap is min--max normalized for the image and finding, then resized to the reference mask. A constant map becomes an all-zero map.
+
+In a GAP classifier, final-layer Grad-CAM is proportional to the CAM, which is the map the loss below optimizes. Grad-CAM gains after guidance are therefore expected by construction. As an explanation that the loss does not optimize, we also use occlusion sensitivity~\cite{zeiler2014}: the drop of the class logit when a $32\times32$ patch is set to zero in normalized input space, at stride 32. This gives a $7\times7$ map for every backbone. We draw RQ2 conclusions mainly from occlusion.
+
+\subsection{Location-Aware Learning Objective}
+For a batch of $N$ images and $C=14$ findings, we compute weighted binary cross-entropy (BCE) from logits. The default positive weight $w_c$ is the ratio of negative to positive training images for class $c$. In probability notation,
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{cls}}&=-\frac{1}{NC}\sum_{i,c}\Bigl[w_cy_{ic}\log p_{ic} \\
+&\qquad +(1-y_{ic})\log(1-p_{ic})\Bigr].
+\end{aligned}
+\end{equation}
+For heads with spatial pooling, we apply the classifier weights $W_{ck}$ and bias $b_c$ to each feature vector. The energy map is computed in the forward pass:
+\begin{equation}
+A_{ics}=\sum_kW_{ck}F_{iks}+b_c,\qquad E_{ic}=\operatorname{Resize}\left(\phi(A_{ic})\right).
+\end{equation}
+The default $\phi$ is softplus. We apply it before bilinear resizing to mask resolution. Following the in-box energy formulation studied by Rao et al.~\cite{rao2023}, we weight the spatial energy by a target $G_{ic}$. All reported runs use the union target, $G=U$; the majority and soft targets are kept for the ablation in Section~\ref{sec:limitations}. For the set $V$ of valid image--finding pairs, the localization loss and total objective are
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{loc}}&=\frac{1}{|V|}\sum_{(i,c)\in V}\left(1-\frac{\sum_sE_{ics}G_{ics}}{\sum_sE_{ics}+10^{-8}}\right), \\
+\mathcal{L}&=\mathcal{L}_{\mathrm{cls}}+\lambda\mathcal{L}_{\mathrm{loc}}.
+\end{aligned}
+\end{equation}
+A batch with no valid pairs contributes zero localization loss. Spatial activation and the energy ratio use FP32. With a soft target, energy at a pixel contributes in proportion to reader agreement. This formulation rewards concentration within annotated regions without assuming that every pixel in a box belongs to the finding. It is differentiable directly through the backbone and classification head.
+
+\section{Experimental Setup}
+
+\subsection{Dataset and Implementation Details}
+The protocol \texttt{vindr\_s8515\_exttest\_v1} preserves 2,250 validation image IDs from the original 15,000-image development set and uses the remaining 12,750 for training. The official 3,000-image VinDr-CXR test set is held out~\cite{nguyen2022}. The three partitions are disjoint by image ID. The repository designation ``external test'' refers to this same-dataset split. In model-output order, published test-positive image counts in Table~2 of VinDr-CXR~\cite{nguyen2022} are aortic enlargement 220, atelectasis 86, calcification 194, cardiomegaly 309, consolidation 96, interstitial lung disease 221, infiltration 58, lung opacity 84, nodule/mass 176, other lesion 94, pleural effusion 111, pleural thickening 169, pneumothorax 18, and pulmonary fibrosis 217. These counts sum to 2,053, and every one of these positive image--finding pairs has a nonempty consensus mask, so all 2,053 pairs enter the localization metrics for every model.
+
+Only training images contribute to class weights and to the anatomical prior. We use PyTorch/torchvision and AdamW~\cite{losch2019} with automatic mixed precision, batch size 16 (32 for validation), and no data augmentation, so that images and masks stay aligned. Table~\ref{tab:training-settings} lists the two recipes. The checkpoint with the best validation macro-AUROC is kept, and per-class decision thresholds are tuned on validation. Each configuration is trained with seeds 42 and 43 on a single GPU. Validation and test images receive deterministic preprocessing.
+
+\begin{table}[htbp]
+\caption{Training recipes. Every run uses AdamW, batch size 16, AMP, no augmentation, and checkpoint selection by validation macro-AUROC.}
+\label{tab:training-settings}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Backbone} & \textbf{LR} & \textbf{WD} & \textbf{Max epochs} & \textbf{Patience} \\
+\hline
+ResNet-50, DenseNet-121 & $10^{-4}$ & $10^{-4}$ & 12 & 3 \\
+ViT-GAP (ViT-B/16) & $2\times10^{-5}$ & 0.05 & 30 & 5 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Compared Configurations}
+RQ1 compares the $\lambda=0$ baselines of ResNet-50 and DenseNet-121, giving four runs per finding; ViT-GAP baselines are reported descriptively. RQ2 pairs each $\lambda=1$ run with the $\lambda=0$ run of the same backbone, head, recipe, and seed, giving six pairs (three backbones, two seeds).
+
+\subsection{Evaluation Metrics}
+We report per-finding AUROC and average precision (AP), then average each metric equally over the 14 findings. Class-specific thresholds maximize validation F1 and are frozen for the test set.
+
+Localization includes every ground-truth-positive image--finding pair, including findings the model missed. We average within findings before taking the macro mean, so rare findings such as pneumothorax (18 pairs) weigh as much as cardiomegaly (309 pairs). The Pointing Game tests whether the center of the peak native-grid cell lies in the union mask $U$. Energy inside the box is
+\begin{equation}
+\mathrm{EIB}=\frac{\sum_sH_sU_s}{\sum_sH_s+10^{-8}}.
+\end{equation}
+IoU compares the thresholded heatmap with $U$; we report the mean over thresholds 0.10 to 0.90 in steps of 0.05, which avoids choosing one threshold per run.
+
+Two references make these numbers interpretable. The mean box-area fraction (0.039 over findings) is the EIB of a uniform map and the hit rate of a random point. The anatomical prior is the mean training union mask of each finding; used as a fixed, image-independent heatmap it reaches a macro EIB of 0.147. A model whose EIB is below this prior concentrates less energy in the box than a map that ignores the image. We also hide the inside of each box and record the logit drop, divided by the run's logit standard deviation within the finding (\emph{drop-in}), as a behavioural check. Paired differences use 1,000 image-level bootstrap resamples, keeping all findings of a resampled image together, and report 95\% intervals. RQ1 correlations are computed across runs within each finding and averaged, with a bootstrap over findings.
+
+\subsection{Choice of $\lambda$}
+We swept $\lambda\in\{0,0.25,0.5,1,2,5,10\}$ for ResNet-50 at seed 42, using validation data only. The rule fixed before the sweep maximized validation EIB subject to macro-AUROC of at least the baseline minus 0.01 and selected $\lambda=10$. Validation EIB rose only from 0.437 at $\lambda=1$ to 0.463 at $\lambda=10$, while Pointing Game and IoU were lower, so we revised the rule to the average rank of Pointing Game, EIB, and IoU under the same constraint, breaking ties towards smaller $\lambda$. This selected $\lambda=1$, which we then used for every backbone without further tuning. The revision was made before any test metric was examined, but it was made after seeing validation results, and it rests on one seed (Section~\ref{sec:limitations}).
+
+\section{Results}
+
+\subsection{RQ1: Classification and Localization Rankings}
+Table~\ref{tab:rq1} summarizes the baselines. DenseNet-121 has the highest macro-AUROC and AP and also the highest occlusion scores. With Grad-CAM, however, ResNet-50 is ahead on Pointing Game and EIB. The architecture-level ranking therefore depends on the explanation method. All baselines are far above the uniform level (0.039) but below the anatomical prior (0.147) on EIB, under both methods. ViT-GAP baselines have the lowest AUROC (0.797) and the lowest Grad-CAM scores. Many of their Grad-CAM maps are entirely negative and become all-zero after the ReLU, which is not the case for occlusion.
+
+\begin{table}[htbp]
+\caption{Baselines ($\lambda=0$) on the official test set, mean of seeds 42 and 43. Localization on 2,053 positive pairs, macro over 14 findings. Uniform EIB: 0.039; anatomical prior EIB: 0.147.}
+\label{tab:rq1}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|l|cc|ccc|cc|}
+\hline
+ & \multicolumn{2}{c|}{\textbf{Classif.}} & \multicolumn{3}{c|}{\textbf{Occlusion}} & \multicolumn{2}{c|}{\textbf{Grad-CAM}} \\
+\textbf{Backbone} & AUROC & AP & Point & EIB & IoU & Point & EIB \\
+\hline
+ResNet-50 & 0.863 & 0.308 & 0.210 & 0.104 & 0.074 & 0.201 & 0.111 \\
+DenseNet-121 & 0.877 & 0.329 & 0.232 & 0.109 & 0.091 & 0.172 & 0.085 \\
+ViT-GAP & 0.797 & 0.258 & 0.179 & 0.086 & 0.056 & 0.072 & 0.037 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The architecture-level view mixes findings of very different difficulty. Pooling all 56 run--finding pairs, AUROC and occlusion EIB are strongly correlated (Spearman 0.67), but this mainly reflects that easy findings are both well classified and well localized. Within a finding, across the four CNN baseline runs, the mean Spearman correlation between AUROC and occlusion EIB is 0.01 (95\% CI $-0.29$ to 0.30), and between AUROC and occlusion Pointing Game it is $-0.05$ ($-0.38$ to 0.29). With Grad-CAM the within-finding correlation between AUROC and EIB is negative, $-0.36$ ($-0.57$ to $-0.14$). For a given finding, the run that classifies better is thus not the run that localizes better, and with Grad-CAM it tends to be the opposite. With four runs per finding these tests have low power. A null correlation is not evidence of independence, but it gives no support for selecting a backbone for its explanations by its AUROC.
+
+\subsection{RQ2: Effect of the Location-Aware Loss}
+Table~\ref{tab:rq2} reports paired differences. Macro-AUROC does not decrease in any pair. The gain is significant for DenseNet-121 and ViT-GAP and has intervals touching zero for ResNet-50. AP increases in all six pairs (by 0.023 to 0.048).
+
+\begin{table}[htbp]
+\caption{RQ2: $\lambda=1$ minus the same-backbone, same-seed baseline. Brackets: 95\% image-level bootstrap interval. Drop-in: normalized logit drop when the box is hidden.}
+\label{tab:rq2}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|l|c|c|ccc|c|}
+\hline
+ & & & \multicolumn{3}{c|}{\textbf{Occlusion}} & \textbf{G-CAM} \\
+\textbf{Model} & \textbf{s} & $\Delta$\textbf{AUROC} & $\Delta$EIB & $\Delta$Point & $\Delta$Drop-in & $\Delta$EIB \\
+\hline
+R50 & 42 & .010 [.000,.020] & .042 & .101 & .199 & .155 \\
+R50 & 43 & .007 [.000,.015] & .029 & .078 & .220 & .162 \\
+D121 & 42 & .016 [.010,.022] & .031 & .065 & .330 & .163 \\
+D121 & 43 & .014 [.005,.023] & .009 & .014$^{\dagger}$ & .296 & .148 \\
+ViT & 42 & .017 [.007,.029] & .031 & .057 & .062 & .153 \\
+ViT & 43 & .047 [.034,.062] & .029 & .058 & .205 & .176 \\
+\hline
+\end{tabular}
+\par\smallskip{\footnotesize Lower ResNet-50 bounds are $-0.0001$ and $-0.0006$. All localization intervals exclude zero except $^{\dagger}$ ($-0.009$ to 0.035).}
+\end{center}
+\end{table}
+
+Under occlusion, EIB increases in all six pairs, by 0.009 to 0.042, and Pointing Game in five of six, by 0.057 to 0.101. Hiding the box costs the guided models more logit in every pair, which indicates that their predictions rely more on the annotated region. Grad-CAM EIB rises by 0.148 to 0.176, about five times the occlusion gain. Because the loss directly optimizes this map, we read the Grad-CAM gain as an upper bound on what guidance achieves and the occlusion gain as the more conservative estimate. In absolute terms, guided occlusion EIB ranges from 0.099 to 0.150. Only one of the six guided models (ResNet-50, seed 42, 0.1495) exceeds the anatomical prior (0.147), and only by 0.003.
+
+The gains are largest for large, anatomically fixed findings. Averaged over the six pairs, Grad-CAM EIB rises by 0.58 for cardiomegaly and 0.50 for aortic enlargement, but only by 0.03 to 0.04 for pneumothorax, calcification, and pleural thickening, which are small, scattered, or rare.
+
+\section{Discussion}
+\label{sec:limitations}
+\textbf{Classification is a poor proxy for explanation quality.} RQ1 shows that the better classifier, within a finding, is not the better localizer, and that even the architecture-level ranking flips between Grad-CAM and occlusion. Reports that pair a high AUROC with a few convincing heatmaps therefore do not establish localization. Explanations should be scored per finding, against references such as the uniform level and an anatomical prior, and with more than one attribution method.
+
+\textbf{Guidance helps, but less than Grad-CAM suggests.} The location-aware loss improved every measure in every pair without a loss of AUROC, which agrees with the small classification cost reported for chest X-ray box supervision by Bigolin Lanfredi et al.~\cite{lanfredi2023}. The size of the improvement depends strongly on how it is measured. Grad-CAM, the map the loss optimizes, suggests a large change; occlusion suggests a modest one that leaves explanations close to an image-independent prior. The guided models may have learned mainly \emph{where} findings usually are rather than where they are in a given image. Our data cannot separate these two explanations; we state it as a hypothesis, not a conclusion.
+
+\textbf{Limitations.} (i) Each configuration has two seeds. The bootstrap intervals capture test-set sampling, not training variability; the consistent sign over six pairs is the main evidence. (ii) The ResNet-50 seed-42 baseline stopped after 4 of 12 epochs with its best checkpoint at the last epoch, so the run was cut short rather than early-stopped. Its test macro-AUROC (0.850) is below a separately trained, full-length seed-42 baseline from the $\lambda$ sweep (0.887), so the ResNet-50 seed-42 AUROC gain should not be read as an improvement; its localization differences are consistent with seed 43. (iii) $\lambda$ was chosen on one backbone and one seed, with a selection rule revised after viewing validation results. (iv) All maps are coarse ($7\times7$ for occlusion and the CNNs), all runs use the union target and softplus energy, and images are $224\times224$. (v) We use one dataset; the test labels come from a consensus process that differs from the training annotation~\cite{nguyen2022}. Additional seeds, a multi-seed $\lambda$ sweep, majority/soft targets, and a higher-resolution ResNet are in progress to address (i), (iii), and (iv).
+
+\section{Conclusion}
+On VinDr-CXR, a higher AUROC did not predict better localization within a finding, and the architecture ranking changed with the explanation method. A loss that rewards in-box class-activation energy improved localization in all six backbone--seed pairs without reducing AUROC. When measured by occlusion rather than by the optimized map, however, the gain was modest and explanations stayed near an anatomical prior. Evaluating chest X-ray explanations therefore requires per-finding analysis, an explanation method independent of the training signal, and a reference that ignores the image.
+
+\begin{thebibliography}{10}
+\bibitem{oakden2020} L. Oakden-Rayner, J. Dunnmon, G. Carneiro, and C. R\'e, ``Hidden stratification causes clinically meaningful failures in machine learning for medical imaging,'' in \emph{Proceedings of the ACM Conference on Health, Inference, and Learning (CHIL)}, 2020. doi: 10.1145/3368555.3384468.
+\bibitem{selvaraju2017} R. R. Selvaraju et al., ``Grad-CAM: Visual explanations from deep networks via gradient-based localization,'' in \emph{Proceedings of the IEEE International Conference on Computer Vision (ICCV)}, 2017. doi: 10.1109/ICCV.2017.74.
+\bibitem{saporta2022} A. Saporta et al., ``Benchmarking saliency methods for chest X-ray interpretation,'' \emph{Nature Machine Intelligence}, 2022. doi: 10.1038/s42256-022-00536-x.
+\bibitem{nguyen2022} H. Q. Nguyen et al., ``VinDr-CXR: An open dataset of chest X-rays with radiologist's annotations,'' \emph{Scientific Data}, 2022. doi: 10.1038/s41597-022-01498-w.
+\bibitem{irvin2019} J. Irvin et al., ``CheXpert: A large chest radiograph dataset with uncertainty labels and expert comparison,'' in \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 2019. doi: 10.1609/aaai.v33i01.3301590.
+\bibitem{pham2022} H. H. Pham et al., ``An accurate and explainable deep learning system improves interobserver agreement in the interpretation of chest radiograph,'' \emph{IEEE Access}, 2022. doi: 10.1109/ACCESS.2022.3210468.
+\bibitem{santos2025} R. Santos, J. Pedrosa, A. M. Mendon\c{c}a, and A. Campilho, ``Grad-CAM: The impact of large receptive fields and other caveats,'' \emph{Computer Vision and Image Understanding}, 2025. doi: 10.1016/j.cviu.2025.104383.
+\bibitem{li2018} Z. Li et al., ``Thoracic disease identification and localization with limited supervision,'' in \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2018. doi: 10.1109/CVPR.2018.00865.
+\bibitem{lanfredi2023} R. Bigolin Lanfredi, J. D. Schroeder, and T. Tasdizen, ``Localization supervision of chest x-ray classifiers using label-specific eye-tracking annotation,'' \emph{Frontiers in Radiology}, 2023. doi: 10.3389/fradi.2023.1088068.
+\bibitem{rao2023} S. Rao, M. B\"ohle, A. Parchami-Araghi, and B. Schiele, ``Studying how to efficiently and effectively guide models with explanations,'' in \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}, 2023. doi: 10.1109/ICCV51070.2023.00184.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep Residual Learning for Image Recognition'', in \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2016.
+\bibitem{huang2017} G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, ``Densely Connected Convolutional Networks'', in \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2017.
+\bibitem{dosovitskiy2021} A. Dosovitskiy et al., ``An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale'', in \emph{Proceedings of the International Conference on Learning Representations (ICLR)}, 2021.
+\bibitem{zhou2016} B. Zhou et al., ``Learning Deep Features for Discriminative Localization'', in \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2016.
+\bibitem{zeiler2014} M. D. Zeiler and R. Fergus, ``Visualizing and Understanding Convolutional Networks'', in \emph{Proceedings of the European Conference on Computer Vision (ECCV)}, 2014.
+\bibitem{losch2019} I. Loshchilov and F. Hutter, ``Decoupled Weight Decay Regularization'', in \emph{Proceedings of the International Conference on Learning Representations (ICLR)}, 2019.
+\end{thebibliography}
+
+\end{document}

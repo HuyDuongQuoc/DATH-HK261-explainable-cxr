@@ -136,6 +136,10 @@ class GradCAM:
 
             if self.gradients is None:
                 raise RuntimeError("[GradCAM ERROR] no gradient captured")
+            # The hooked tensor references this object through its hook; keeping only a
+            # detached view breaks that cycle (which gc cannot see) so models are freed.
+            self.activations = self.activations.detach()
+            self.gradients = self.gradients.detach()
 
             if self.model_name == "vit_b_16_gap" and self.target_layer == "penultimate":
                 cam = self._process_vit()  # activations are tokens [B, 1 + N, D]

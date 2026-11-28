@@ -23,7 +23,8 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 ROOT = Path(sys.argv[1])
-MODELS = {"resnet50", "densenet121", "vit_b_16_gap"}
+MODELS = {"resnet50", "densenet121", "vit_b_16_gap", "vit_b_16"}
+OPTIONAL_METHODS = ("chefer", "rollout")  # ViT attention methods, checked when present
 EXCLUDE = ("vitgap_",)
 
 
@@ -69,7 +70,8 @@ print("\n=== B. Localization records ===")
 checks = []
 pair_sets = {}
 for run in runs:
-    for method in ("gradcam", "occlusion"):
+    optional = [m for m in OPTIONAL_METHODS if (run / f"loc_test_{m}").is_dir()]
+    for method in ("gradcam", "occlusion", *optional):
         f = run / f"loc_test_{method}" / "test_localization_records.csv"
         if not f.is_file():
             checks.append({"run": run.name, "method": method, "missing": True})

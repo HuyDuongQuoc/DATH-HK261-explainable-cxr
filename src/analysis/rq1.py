@@ -86,18 +86,20 @@ def correlation_table(table, n_boot=2000, seed=0, baseline_only=True):
 def intervention_table(table):
     """Difference (λ>0 run minus the same-arch, same-seed baseline) of each macro metric."""
     metrics = _available(table, CLS_METRICS + LOC_METRICS)
-    macro = table.groupby(["arch", "seed", "lambda", "run"])[metrics].mean().reset_index()
-    base = macro[macro["lambda"] == 0].set_index(["arch", "seed"])
+    keys = ["arch", "seed"] + [k for k in ("source",) if k in table.columns]
+    extra = [k for k in ("variant",) if k in table.columns]
+    macro = table.groupby(keys + ["lambda", "run"] + extra, dropna=False)[metrics].mean().reset_index()
+    base = macro[macro["lambda"] == 0].set_index(keys)
     rows = []
     for row in macro[macro["lambda"] > 0].to_dict("records"):
-        key = (row["arch"], row["seed"])
+        key = tuple(row[k] for k in keys)
         if key not in base.index:
             continue
         ref = base.loc[key]
         if isinstance(ref, pd.DataFrame):
             ref = ref.iloc[0]
-        out = {"arch": row["arch"], "seed": row["seed"], "lambda": row["lambda"],
-               "run": row["run"], "baseline_run": ref["run"]}
+        out = {k: row[k] for k in keys} | {k: row[k] for k in extra}
+        out |= {"lambda": row["lambda"], "run": row["run"], "baseline_run": ref["run"]}
         for metric in metrics:
             out[f"delta_{metric}"] = row[metric] - ref[metric]
         rows.append(out)

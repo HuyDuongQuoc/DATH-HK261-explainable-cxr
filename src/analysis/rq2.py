@@ -9,7 +9,12 @@ on the external test set with an image-level bootstrap (src/metrics/localization
 A per-finding table (EIB and AUROC differences) shows which findings benefit.
 """
 
+import itertools
+import warnings
+
+import numpy as np
 import pandas as pd
+from scipy import stats
 
 from src.analysis.rq_data import (
     classification_by_finding,
@@ -54,27 +59,115 @@ def _prediction_findings(path):
     return [c.split("::", 1)[1] for c in columns if c.startswith("target::")]
 
 
+PAIR_KEYS = ("model", "seed", "source")
+CONTEXT_KEYS = ("arch", "source", "seed", "variant", "lambda")
+
+
 def pairs(runs):
-    """Pair each λ>0 run with the baseline of the same model and seed."""
-    base = runs[runs["lambda"] == 0].set_index(["model", "seed"])
+    """
+    Pair each λ>0 run with the baseline (λ=0) of the same model, seed and source.
+
+    `model` already separates dilated from non-dilated ResNet-50, and `source`
+    separates hardware (e.g. Modal vs local GPU), so a pair never mixes them. Every
+    L_loc variant and λ of a (model, seed, source) shares that baseline.
+    """
+    runs = runs.copy()
+    for key, default in (("source", "default"), ("variant", None)):
+        if key not in runs.columns:
+            runs[key] = default
+    keys = list(PAIR_KEYS)
+    base = runs[runs["lambda"] == 0]
+    duplicated = base[base.duplicated(keys, keep=False)]
+    if not duplicated.empty:
+        warnings.warn(f"Several baselines for one (model, seed, source); using the first: "
+                      f"{duplicated['run'].tolist()}")
+    base = base.drop_duplicates(keys).set_index(keys)
     out = []
     for row in runs[runs["lambda"] > 0].to_dict("records"):
-        key = (row["model"], row["seed"])
+        key = tuple(row[k] for k in keys)
         if key in base.index:
-            ref = base.loc[key]
-            if isinstance(ref, pd.DataFrame):
-                ref = ref.iloc[0]
-            out.append((ref.to_dict(), row))
+            out.append((base.loc[key].to_dict() | dict(zip(keys, key)), row))
     return out
+
+
+def _context(base, guided):
+    return {k: guided.get(k) for k in CONTEXT_KEYS} | {
+        "baseline": base["run"], "guided": guided["run"],
+    }
+
+
+def sign_flip_p(values):
+    """
+    Exact two-sided sign-flip (paired permutation) p-value of mean(values) = 0.
+
+    With n seeds there are 2**n sign patterns, so the smallest attainable p is
+    2 / 2**n (0.25 for n=3, 0.125 for n=4).
+    """
+    values = np.asarray(values, dtype=float)
+    values = values[np.isfinite(values)]
+    if len(values) == 0:
+        return np.nan
+    observed = abs(values.mean())
+    means = [abs((values * np.array(signs)).mean())
+             for signs in itertools.product((1, -1), repeat=len(values))]
+    return float(np.mean([m >= observed - 1e-12 for m in means]))
+
+
+def seed_summary(paired, pool_sources=True):
+    """
+    Seed-level summary of the paired differences (each pair: same model, seed, source).
+
+    For each (arch, variant, lambda, method, metric) and source: number of seeds,
+    mean and sd over seeds of diff (λ>0 minus baseline), min/max, the number of seeds
+    whose image-level CI excludes 0 in each direction, a paired t-test across seeds
+    (one-sample t on the per-seed differences) and an exact sign-flip test. The
+    unit of replication is the training seed; the image-level CIs are not combined.
+
+    pool_sources: also add rows with source="all" pooling the within-source pairs.
+    """
+    if paired.empty:
+        return pd.DataFrame()
+    frame = paired.copy()
+    if "variant" not in frame.columns:
+        frame["variant"] = None
+    if "source" not in frame.columns:
+        frame["source"] = "default"
+    frame["variant"] = frame["variant"].fillna("")
+    groups = ["arch", "variant", "lambda", "method", "metric"]
+    parts = [frame]
+    if pool_sources and frame["source"].nunique() > 1:
+        parts.append(frame.assign(source="all"))
+    rows = []
+    for (source, *key), group in pd.concat(parts).groupby(["source"] + groups, sort=False):
+        diffs = group["diff"].to_numpy(float)
+        n = int(np.isfinite(diffs).sum())
+        sd = float(np.nanstd(diffs, ddof=1)) if n > 1 else np.nan
+        t_p = float(stats.ttest_1samp(diffs, 0.0, nan_policy="omit").pvalue) if n > 1 and sd > 0 else np.nan
+        rows.append(dict(zip(groups, key)) | {
+            "source": source,
+            "seeds": ",".join(str(int(s)) for s in sorted(group["seed"])),
+            "n_seeds": n,
+            "mean_a": float(group["a"].mean()),
+            "mean_b": float(group["b"].mean()),
+            "mean_diff": float(np.nanmean(diffs)),
+            "sd_diff": sd,
+            "min_diff": float(np.nanmin(diffs)),
+            "max_diff": float(np.nanmax(diffs)),
+            "n_ci_above_0": int((group["ci_low"] > 0).sum()),
+            "n_ci_below_0": int((group["ci_high"] < 0).sum()),
+            "t_p": t_p,
+            "sign_flip_p": sign_flip_p(diffs),
+            "min_sign_flip_p": 2 / 2 ** n if n else np.nan,
+        })
+    out = pd.DataFrame(rows)
+    order = ["source", "arch", "variant", "lambda", "method", "metric", "seeds", "n_seeds"]
+    return out[order + [c for c in out.columns if c not in order]]
 
 
 def paired_table(runs, findings=None, n_boot=1000, seed=0, split="test"):
     rows = []
     for base, guided in pairs(runs):
-        context = {
-            "arch": guided["arch"], "seed": guided["seed"], "lambda": guided["lambda"],
-            "baseline": base["run"], "guided": guided["run"],
-        }
+        context = _context(base, guided)
         pred_a = predictions_path(base["path"], split)
         pred_b = predictions_path(guided["path"], split)
         if pred_a and pred_b:
@@ -111,18 +204,43 @@ def per_finding_table(runs, split="test", method="gradcam"):
         for metric in ("auroc", "auprc", "pointing_hit_rate", "eib", "eib_minus_prior"):
             if f"{metric}_base" in merged and f"{metric}_guided" in merged:
                 merged[f"delta_{metric}"] = merged[f"{metric}_guided"] - merged[f"{metric}_base"]
-        merged["arch"], merged["seed"], merged["lambda"] = guided["arch"], guided["seed"], guided["lambda"]
-        keep = ["arch", "seed", "lambda", "finding", "n_pairs_base"] + [
+        for key in CONTEXT_KEYS:
+            merged[key] = guided.get(key)
+        keep = list(CONTEXT_KEYS) + ["finding", "n_pairs_base"] + [
             c for c in merged.columns if c.startswith("delta_")
         ]
         rows.append(merged[[c for c in keep if c in merged.columns]])
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
 
 
-def to_markdown(paired, per_finding):
+SUMMARY_COLUMNS = ["source", "arch", "variant", "lambda", "method", "metric", "n_seeds",
+                   "mean_a", "mean_b", "mean_diff", "sd_diff", "min_diff", "max_diff",
+                   "n_ci_above_0", "n_ci_below_0", "t_p", "sign_flip_p"]
+
+
+def seed_summary_markdown(summary):
+    if summary.empty:
+        return []
+    return [
+        "## Seed-level summary (unit = training seed)",
+        "",
+        "Each seed contributes one paired difference (λ>0 minus the baseline with the same model, "
+        "seed and source). `mean_diff ± sd_diff` is over seeds; `n_ci_above_0`/`n_ci_below_0` count "
+        "seeds whose image-level 95% CI excludes 0; `t_p` is a paired t-test across seeds and "
+        "`sign_flip_p` an exact sign-flip test (smallest attainable p = 2/2^n). "
+        "`source = all` pools within-source pairs.",
+        "",
+        markdown_table(summary[[c for c in SUMMARY_COLUMNS if c in summary.columns]], index=False),
+        "",
+    ]
+
+
+def to_markdown(paired, per_finding, summary=None):
     lines = ["# RQ2 — effect of the location-aware loss (external test)", ""]
+    if summary is not None:
+        lines += seed_summary_markdown(summary)
     if not paired.empty:
-        cols = ["arch", "seed", "lambda", "method", "metric", "a", "b", "diff",
+        cols = ["arch", "source", "seed", "variant", "lambda", "method", "metric", "a", "b", "diff",
                 "ci_low", "ci_high", "p_two_sided"]
         lines += [
             "## Paired comparison (B = λ>0, A = same-architecture, same-seed baseline; image-level bootstrap CI)",
@@ -144,13 +262,13 @@ def to_markdown(paired, per_finding):
             "",
         ]
     if not per_finding.empty:
-        summary = per_finding.groupby("finding")[[c for c in per_finding.columns if c.startswith("delta_")]].mean()
+        by_finding = per_finding.groupby("finding")[[c for c in per_finding.columns if c.startswith("delta_")]].mean()
         lines += [
             "## By finding (mean over pairs, Grad-CAM)",
             "",
             markdown_table(
-                summary.sort_values("delta_eib", ascending=False)
-                if "delta_eib" in summary else summary
+                by_finding.sort_values("delta_eib", ascending=False)
+                if "delta_eib" in by_finding else by_finding
             ),
             "",
         ]

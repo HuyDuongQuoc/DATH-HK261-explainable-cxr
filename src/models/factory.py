@@ -11,7 +11,12 @@ from torchvision.models import (
 
 from src.models.vit_gap import ViTGAP
 
-SUPPORTED_MODELS = ("resnet50", "densenet121", "vit_b_16_gap")
+SUPPORTED_MODELS = ("resnet50", "densenet121", "vit_b_16_gap", "vit_b_16")
+
+# Models that are only loaded for evaluation (no CAM, so no L_loc / Grad-CAM).
+# vit_b_16 is the torchvision ViT-B/16 with its CLS head (ViT-CLS), explained with
+# attention-based methods (src/xai/attention.py).
+EVAL_ONLY_MODELS = ("vit_b_16",)
 
 
 def build_model(
@@ -72,6 +77,16 @@ def build_model(
         )
 
         model = ViTGAP(vit_b_16(weights=weights), num_classes)
+
+    elif model_name == "vit_b_16":
+        weights = (
+            ViT_B_16_Weights.IMAGENET1K_V1
+            if pretrained
+            else None
+        )
+
+        model = vit_b_16(weights=weights)
+        model.heads.head = nn.Linear(model.heads.head.in_features, num_classes)
 
     else:
         raise ValueError(f"Unsupported model: {model_name}")

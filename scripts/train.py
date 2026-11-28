@@ -28,7 +28,7 @@ from src.metrics.classification import (
     optimize_f1_thresholds,
 )
 from src.losses.localization_loss import ACTIVATION_TRANSFORMS, MASK_TYPES
-from src.models.factory import build_model, model_kwargs_from_config
+from src.models.factory import EVAL_ONLY_MODELS, build_model, model_kwargs_from_config
 from src.training.engine import run_epoch
 from src.utils.checkpoint import (
     load_checkpoint,
@@ -309,6 +309,8 @@ def main():
         else "cpu"
     )
 
+    if config["model"]["name"] in EVAL_ONLY_MODELS:
+        raise ValueError(f"{config['model']['name']} is supported for evaluation only")
     model = build_model(
         model_name=config["model"]["name"],
         num_classes=len(findings),

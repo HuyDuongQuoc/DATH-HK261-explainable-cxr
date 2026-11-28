@@ -1,0 +1,346 @@
+\documentclass[10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\IfFileExists{reports/figures/baseline-macro-metrics.png}{
+    \graphicspath{{reports/figures/}}
+}{
+    \graphicspath{{figures/}}
+}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamercolor{block title alerted}{use=block title,fg=block title.fg,bg=block title.bg}
+\setbeamercolor{block body alerted}{use=block body,fg=block body.fg,bg=block body.bg}
+\setbeamertemplate{navigation symbols}{}
+
+\title[Báo cáo tiến độ ĐATH]{BÁO CÁO TIẾN ĐỘ ĐỒ ÁN TỔNG HỢP}
+\subtitle{Xây dựng hệ thống hỗ trợ chẩn đoán bệnh lý phổi từ ảnh X-quang lồng ngực sử dụng mô hình CNN/ViT và Grad-CAM}
+\author[Bảo, Huy]{
+    \textbf{Giảng viên hướng dẫn:}\\
+    \vspace{0.1cm}
+    PGS. TS. Quản Thành Thơ\\
+    \vspace{0.5cm}
+    \textbf{Thành viên tham gia:}\\
+    \vspace{0.1cm}
+    Quách Gia Bảo\\
+    Dương Quốc Huy\\
+}
+\date{Báo cáo tiến độ ngày 09/11/2026}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Công việc đã thực hiện}
+    \begin{block}{Data Pipeline}
+        \small
+        \begin{itemize}
+            \item Tiền xử lý 15.000 ảnh VinDr-CXR có ground truth.
+            \item Chuẩn hóa kích thước ảnh và annotation.
+            \item Hoàn thiện dataset, DataLoader và location masks.
+        \end{itemize}
+    \end{block}
+    \vspace{0.2cm}
+    \begin{block}{Classification Baselines}
+        \small
+        \begin{itemize}
+            \item Huấn luyện ResNet-50, DenseNet-121, ViT-B/16.
+            \item Hoàn thành artifact và đánh giá trên tập data test.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Dữ liệu và annotation}
+    \begin{block}{Tạo nhãn và location mask}
+        \small
+        \begin{itemize}
+            \item 14 finding; Majority Vote dương khi ít nhất 2/3 bác sĩ đồng thuận.
+            \item Soft-pixel Consensus hợp nhất bounding box theo mức đồng thuận từng pixel.
+            \item Mask phục vụ localization và nghiên cứu location-aware loss.
+        \end{itemize}
+    \end{block}
+    \vspace{0.15cm}
+    \begin{block}{Chuẩn hóa ảnh}
+        \small Resize về $224\times224$, chuyển thành 3 kênh để tương thích với pretrained ImageNet.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Chia tập dữ liệu}
+    \begin{center}
+        \small
+        \begin{tabularx}{0.78\textwidth}{@{}Xrr@{}}
+            \toprule
+            \textbf{Tập} & \textbf{Ảnh} & \textbf{Tỷ lệ} \\
+            \midrule
+            Training & 12.750 & 70\% \\
+            Validation & 2.250 & 15\% \\
+            Internal Test & 3.000 & 15\% \\
+            \textbf{Tổng} & \textbf{18.000} & \textbf{100\%} \\
+            \bottomrule
+        \end{tabularx}
+    \end{center}
+    \vspace{0.3cm}
+    \begin{center}
+        \begin{minipage}{0.88\textwidth}
+            \begin{block}{Tổng kết}
+                \small Nhóm đã hoàn thiện PyTorch Dataset và DataLoader, bảo đảm cả ba backbone sử dụng cùng dữ liệu, nhãn và quy trình tiền xử lý.
+
+                \emph{\textbf{Thay đổi:} Nhóm đã cập nhật lại bộ dữ liệu chuẩn gốc từ VinDXR với đầy đủ tập test, hiện tại, kích thước tổng của toàn bộ tập dataset là 18000 thay vì 15000 như cũ}
+            \end{block}
+        \end{minipage}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Training Framework và cấu hình}
+    \begin{block}{Backbone}
+        \small ResNet-50, DenseNet-121 và ViT-B/16 sử dụng pretrained ImageNet, với classification head gồm 14 logits.
+    \end{block}
+    \vspace{0.2cm}
+    \begin{block}{Cấu hình huấn luyện}
+        \small
+        \begin{itemize}
+            \item \textbf{Weighted Binary Cross-Entropy} để giảm ảnh hưởng của sự mất cân bằng lớp.
+            \item Optimizer \textbf{AdamW} với learning rate \textbf{0.0001}, batch size \textbf{8} và tối đa \textbf{30 epochs}.
+            \item Early stopping dựa trên \textbf{Macro-AUROC của tập validation}, với patience bằng \textbf{5}.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Training Pipeline}
+    \begin{center}
+        \IfFileExists{figures/pipeline.png}{
+            \includegraphics[width=0.98\textwidth,height=0.9\textheight,keepaspectratio]{../figures/pipeline_v2.pdf}
+        }{
+            \includegraphics[width=0.98\textwidth,height=0.9\textheight,keepaspectratio]{../figures/pipeline_v2.pdf}
+        }
+    \end{center}
+\end{frame}
+
+\begin{frame}{Localization là gì?}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Phân loại ảnh}
+                Mô hình dự đoán ảnh có những bất thường nào?\par
+                \vspace{0.15cm}
+                Đầu ra: xác suất cho từng finding.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Định vị bất thường}
+                Mô hình tập trung vào vùng nào để đưa ra dự đoán?\par
+                \vspace{0.15cm}
+                Đầu ra: bản đồ không gian theo từng finding.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.35cm}
+    \begin{alertblock}{Mục tiêu của đề tài}
+        Đánh giá liệu vùng mô hình chú ý có phù hợp với vùng bất thường được bác sĩ đánh dấu hay không, và liệu hiệu năng phân loại có phản ánh khả năng định vị.
+    \end{alertblock}
+    \small Ground truth vị trí được xây dựng từ bounding box hoặc consensus mask của bác sĩ.
+\end{frame}
+
+\begin{frame}{xAI: Grad-CAM}
+    \begin{enumerate}
+        \item Chọn lớp bất thường $c$ và lấy score dự đoán $y^c$.
+        \item Tính gradient của $y^c$ theo các feature map tại tầng tích chập mục tiêu.
+        \item Dùng gradient để tính trọng số kênh, kết hợp các feature map.
+        \item Áp dụng ReLU và nội suy để tạo heatmap Grad-CAM $A_c$.
+    \end{enumerate}
+    \vspace{0.2cm}
+    \begin{block}{Diễn giải}
+        Heatmap cho biết vùng đặc trưng đóng góp tích cực vào dự đoán của lớp đang xét; đây là lời giải thích hậu nghiệm, không phải segmentation mask chính xác.
+    \end{block}
+    \small Với ViT, các patch tokens được đưa về lưới không gian trước khi tạo bản đồ lớp.
+\end{frame}
+
+\begin{frame}{Location-aware loss và vai trò của Grad-CAM}
+    \small
+    Gọi $A_c(i,j)\in[0,1]$ là bản đồ kích hoạt theo lớp $c$, và $G_c(i,j)\in\{0,1\}$ là mask vị trí từ annotation:
+    \[
+        L_{loc}=1-\frac{\sum_{i,j}A_c(i,j)G_c(i,j)}{\sum_{i,j}A_c(i,j)+\epsilon}.
+    \]
+    Hàm loss khuyến khích năng lượng kích hoạt nằm trong vùng được đánh dấu.
+    \begin{alertblock}{Vì sao không dùng Grad-CAM làm loss trực tiếp?}
+        Grad-CAM được tính hậu nghiệm từ gradient của score theo feature map. Tối ưu trực tiếp qua phép tính này thường cần lan truyền gradient bậc cao, làm quy trình phức tạp và có thể kém ổn định. Thay vào đó, dùng spatial activation map trong $L_{loc}$ khi huấn luyện, rồi dùng Grad-CAM để giải thích và đánh giá sau huấn luyện.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Thiết lập $L_{loc}$ theo từng kiến trúc}
+    \small
+    \begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}XX@{}}
+        \toprule
+        \textbf{Backbone} & \textbf{Bản đồ không gian} & \textbf{Đưa về cùng hệ quy chiếu} \\
+        \midrule
+        ResNet-50 & Feature map ở tầng tích chập cuối (ví dụ \texttt{layer4}). & Chuẩn hóa và nội suy $A_c$ về kích thước $224\times224$. \\
+        \addlinespace
+        DenseNet-121 & Feature map cuối của backbone tích chập (\texttt{features}). & Chuẩn hóa và nội suy $A_c$ về kích thước $224\times224$. \\
+        \addlinespace
+        ViT-B/16 & Patch tokens, bỏ token CLS và reshape thành lưới $14\times14$ với đầu vào $224\times224$. & Chiếu bản đồ patch lên $224\times224$ để so sánh với $G_c$. \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.3cm}
+    \begin{block}{Loss huấn luyện}
+        Với mẫu có annotation vị trí: $L_{total}=L_{cls}+\lambda L_{loc}$.\par
+        Với mẫu không có bounding box: chỉ tính $L_{cls}$; không xem vùng thiếu annotation là vùng âm tính.
+    \end{block}
+    \small Dùng cùng quy tắc tạo $G_c$ và cùng độ phân giải cho cả ba backbone để bảo đảm so sánh công bằng.
+\end{frame}
+
+\begin{frame}{Thiết kế thí nghiệm localization}
+    \begin{enumerate}
+        \item \textbf{Lambda Search:} Khảo sát ảnh hưởng của hệ số $\lambda$ khi huấn luyện với location-aware loss; chọn cấu hình trên validation.
+        \item \textbf{Fine-tuning với location-aware loss và suy luận:} Fine-tune checkpoint phân loại với $L_{total}$, sau đó tạo dự đoán và Grad-CAM ở bước inference.
+    \end{enumerate}
+    \vspace{0.25cm}
+    \begin{block}{Nguyên tắc so sánh}
+        Giữ nhất quán backbone, split dữ liệu, preprocessing và quy trình đánh giá; chỉ thay đổi thành phần loss hoặc quy trình fine-tuning theo từng thí nghiệm.
+    \end{block}
+    \small Chỉ dùng validation để chọn $\lambda$, checkpoint và ngưỡng; tập Internal Test chỉ dùng cho đánh giá cuối cùng.
+\end{frame}
+
+\begin{frame}{Thí nghiệm 1: Lambda Search (1) -- Thiết lập}
+    \begin{itemize}
+        \item Bắt đầu từ checkpoint baseline ResNet-50; huấn luyện với $L_{total}=L_{cls}+\lambda L_{loc}$.
+        \item Grid khảo sát: $\lambda\in\{0,\;0.25,\;0.5,\;1,\;2,\;5,\;10\}$; chỉ tính $L_{loc}$ cho mẫu có location mask hợp lệ.
+        \item Các lần chạy chính dùng seed 42; thêm baseline seed 43 để tham chiếu độ biến thiên theo seed.
+        \item Chọn cấu hình bằng validation; không dùng tập Test để lựa chọn.
+    \end{itemize}
+    \vspace{0.2cm}
+    \begin{block}{So sánh}
+        So sánh baseline $\lambda=0$ với các cấu hình $\lambda>0$ trên cùng split dữ liệu.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Thí nghiệm 1: Lambda Search (2) -- Đánh giá}
+    \small
+    \begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.36\textwidth}X@{}}
+        \toprule
+        \textbf{Nhóm chỉ số} & \textbf{Chỉ số} & \textbf{Vai trò} \\
+        \midrule
+        Classification & Macro-AUROC, Macro-AUPRC, Macro-F1 & Theo dõi hiệu năng phân loại và trade-off. \\
+        Localization & Energy Inside Box, Pointing Game, IoU & Đo mức tập trung và độ phù hợp với vùng tham chiếu. \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Đối chiếu classification và localization metrics theo từng giá trị $\lambda$.
+        \item IoU threshold được báo cáo riêng theo từng run; cần lưu ý điều này khi so sánh IoU giữa các cấu hình.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Thí nghiệm 1: Lambda Search (3) -- Kết quả validation}
+    \tiny
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{center}
+        \resizebox{\textwidth}{!}{%
+            \begin{tabular}{@{}cccccccccc@{}}
+                \toprule
+                $\boldsymbol{\lambda}$ & \textbf{AUROC} & \textbf{AUPRC} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{Point.} & \textbf{EIB} & \textbf{IoU} & \textbf{IoU thr.} \\
+                \midrule
+                0 & 0.9545 & 0.480 & 0.503 & 0.571 & 0.506 & 0.326 & 0.208 & 0.173 & 0.35 \\
+                0.25 & 0.9571 & 0.499 & 0.538 & 0.559 & 0.542 & 0.550 & 0.363 & 0.279 & 0.20 \\
+                0.5 & 0.9517 & 0.464 & 0.459 & 0.567 & 0.499 & 0.574 & 0.367 & 0.285 & 0.20 \\
+                1 & 0.9600 & 0.483 & 0.467 & 0.612 & 0.515 & 0.619 & 0.437 & 0.292 & 0.15 \\
+                2 & 0.9590 & 0.479 & 0.497 & 0.572 & 0.516 & 0.588 & 0.426 & 0.293 & 0.15 \\
+                5 & 0.9539 & 0.445 & 0.461 & 0.565 & 0.484 & 0.599 & 0.449 & 0.277 & 0.10 \\
+                10 & 0.9548 & 0.453 & 0.477 & 0.584 & 0.508 & 0.608 & 0.463 & 0.280 & 0.10 \\
+                $0^{*}$ & 0.9528 & 0.453 & 0.508 & 0.541 & 0.507 & 0.305 & 0.188 & 0.159 & 0.35 \\
+                \bottomrule
+            \end{tabular}%
+        }
+    \end{center}
+    \begin{block}{Notes}
+        \tiny
+        \begin{itemize}\setlength{\itemsep}{0pt}
+            \item $0^{*}$ là baseline chạy thêm với seed 43 để đối chiếu độ biến thiên theo seed.
+            \item Chọn $\lambda=1$ làm cấu hình chuẩn cho thí nghiệm tiếp theo.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Thí nghiệm 2: Fine-tuning và inference (1) -- Thiết lập}
+    \begin{enumerate}
+        \item Nạp checkpoint classification baseline đã chọn cho mỗi backbone.
+        \item Fine-tune trên train bằng $L_{cls}+\lambda^*L_{loc}$, trong đó $\lambda^* = 1$ lấy từ thí nghiệm 1.
+        \item Chỉ áp dụng $L_{loc}$ cho finding/mẫu có consensus mask hợp lệ; các nhãn khác vẫn đóng góp vào $L_{cls}$.
+        \item Chọn checkpoint cuối bằng validation theo cùng quy tắc early stopping của baseline.
+    \end{enumerate}
+    \vspace{0.2cm}
+    \small Đối chứng gồm baseline không fine-tune với location loss và mô hình sau location-aware fine-tuning.
+\end{frame}
+
+\begin{frame}{Thí nghiệm 2: Fine-tuning và inference (2) -- Quy trình đánh giá}
+    \begin{enumerate}
+        \item Chạy inference trên cùng tập Test cho baseline và mô hình fine-tuned.
+        \item Tạo Grad-CAM riêng theo từng finding được dự đoán (có annotation nhé); chuyển heatmap và ground truth về cùng kích thước.
+        \item Tính Energy Inside Box, Pointing Game và IoU trên các mẫu có annotation vị trí.
+        \item Tính lại Macro-AUROC, Macro-AUPRC và Macro-F1 để kiểm tra ảnh hưởng lên classification.
+    \end{enumerate}
+    \begin{alertblock}{Lưu ý}
+        Ngưỡng nhị phân hóa heatmap (nếu cần tính IoU) phải được chọn trên validation và giữ cố định khi đánh giá Internal Test.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Kết quả thí nghiệm 2: Fine-tuning}
+    \scriptsize
+    \begin{tabularx}{\textwidth}{@{}Xcccccc@{}}
+        \toprule
+        \textbf{Mô hình / cấu hình} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{F1} & \textbf{Pointing $\uparrow$} & \textbf{EIB $\uparrow$} & \textbf{IoU $\uparrow$} \\
+        \midrule
+        ResNet-50 baseline & 0.887 & 0.341 & 0.316 & 0.216 & 0.116 & 0.115 \\
+        ResNet-50 location-aware & 0.861 & 0.320 & 0.315 & 0.413 & 0.271 & 0.201 \\
+        DenseNet-121 baseline & 0.880 & 0.322 & 0.317 & 0.168 & 0.085 & 0.114 \\
+        DenseNet-121 location-aware & 0.896 & 0.371 & 0.316 & 0.404 & 0.248 & 0.201 \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.2cm}
+    \begin{block}{Nhận xét}
+        \small Localization tăng ở cả hai backbone; ảnh hưởng lên classification không nhất quán: ResNet-50 giảm AUROC/AUPRC, còn DenseNet-121 tăng.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Insights}
+    \small
+    \begin{itemize}\setlength{\itemsep}{0.12cm}
+        \item \textbf{RQ2 -- Tác động của $L_{loc}$:} Localization tăng ở cả hai backbone: Pointing $+0.20$ (ResNet-50), $+0.24$ (DenseNet-121); EIB tăng $+0.16$ ở cả hai. Mức tăng lớn hơn dao động theo seed quan sát được ($0.01$--$0.03$). AUROC đổi chiều giữa hai mô hình ($-0.027$ và $+0.016$), chưa cho thấy đánh đổi hệ thống.
+        \item \textbf{RQ1 -- Kết quả sơ bộ:} Sau fine-tuning, DenseNet-121 có AUROC cao hơn ResNet-50 ($0.896$ so với $0.861$), nhưng Pointing gần tương đương ($0.404$ so với $0.413$). Phân loại tốt hơn không đồng nghĩa định vị tốt hơn. Hiện mới có hai backbone và một seed.
+    \end{itemize}
+    \begin{alertblock}{Kết luận}
+        Theo tiêu chí đã đặt, $L_{loc}$ có ích với DenseNet-121. Với ResNet-50, localization tăng nhưng AUROC giảm vượt ngưỡng $0.01$; cần đánh giá thêm với nhiều seed.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Khó khăn hiện tại và hướng giải quyết}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}p{0.3\textwidth}X@{}}
+        \toprule
+        \textbf{Khó khăn} & \textbf{Hướng giải quyết} \\
+        \midrule
+        \textbf{1. Mất cân bằng dữ liệu nghiêm trọng} & Tiếp tục sử dụng Weighted BCE; thử nghiệm Focal Loss hoặc Asymmetric Loss trong nghiên cứu mở rộng. Có thể áp dụng augmentation có kiểm soát cho lớp hiếm. \\
+        \addlinespace[0.12cm]
+        \textbf{2. ViT chưa có $L_{loc}$ vì head chỉ đọc CLS token} & Tinh chỉnh công thức huấn luyện ViT; bổ sung head định vị riêng trên patch tokens. \\
+        \addlinespace[0.12cm]
+        \textbf{3. Heatmap chỉ tập trung tại một điểm} & $L_{loc}$ chỉ khuyến khích activation nằm trong box, chưa buộc phủ toàn bộ tổn thương; bản đồ $7\times7$ (mỗi ô $32\times32$ pixel) còn thô với tổn thương nhỏ. Thêm loss phủ vùng như Soft Dice/IoU và thử bản đồ $14\times14$. \\
+        \bottomrule
+    \end{tabularx}
+\end{frame}
+
+\begin{frame}{Định hướng công việc tiếp theo}
+    \begin{block}{Các hướng triển khai tiếp theo}
+        \begin{itemize}
+            \item Chạy các thí nghiệm với nhiều seed khác nhau để đánh giá độ ổn định và biến thiên kết quả.
+            \item Hoàn thiện localization cho ViT-B/16, bao gồm xử lý patch tokens thành biểu diễn không gian.
+            \item Phân tích RQ1 trên đầy đủ ba backbone ResNet-50, DenseNet-121 và ViT-B/16.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\end{document}

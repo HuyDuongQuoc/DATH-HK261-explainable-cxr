@@ -4,7 +4,12 @@ Run the RQ1 and RQ2 analysis on a folder of evaluated runs.
     python scripts/rq_analysis.py outputs/modal_runs/volume --output-dir outputs/rq \
         --exclude 'vitgap_*'
 
-Only runs with res/config.json are used; model, λ and seed are read from the config.
+Several roots can be given, each optionally labelled with its source, e.g.
+    python scripts/rq_analysis.py modal=outputs/modal_runs/volume local=outputs/ext/runs ...
+Runs are only paired within one source (same model, seed and source).
+
+Only runs with res/config.json are used; model, λ, L_loc variant, dilation and seed
+are read from the config.
 RQ1 uses the models in --rq1-models (ResNet-50, DenseNet-121 by default); RQ2 uses
 every model in --models.
 
@@ -12,7 +17,7 @@ Outputs (in --output-dir):
     runs.csv                         runs that were used
     rq1_<method>_long.csv            run x finding table
     rq1_<method>_{architecture,correlation,intervention}.csv, rq1_<method>.md
-    rq2_paired.csv, rq2_per_finding.csv, rq2.md
+    rq2_paired.csv, rq2_per_finding.csv, rq2_seed_summary.csv, rq2.md
 """
 
 import argparse
@@ -30,7 +35,7 @@ from src.analysis.rq_data import collect_runs, long_table
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("root", help="Folder that contains the runs")
+    parser.add_argument("roots", nargs="+", help="Folders that contain the runs, optionally 'label=path'")
     parser.add_argument("--output-dir", default="outputs/rq")
     parser.add_argument("--split", choices=("test", "val"), default="test")
     parser.add_argument(
@@ -42,15 +47,36 @@ def main():
         help="Models used for RQ1 (comma-separated model names); RQ2 uses every model",
     )
     parser.add_argument(
-        "--models", default="resnet50,densenet121,vit_b_16_gap",
+        "--models", default="resnet50,resnet50_dilated,densenet121,vit_b_16_gap",
         help="Models kept for the whole analysis (comma-separated model names)",
+    )
+    parser.add_argument(
+        "--include", default="",
+        help="Comma-separated globs of run names to keep (default: all)",
+    )
+    parser.add_argument(
+        "--variants", default="",
+        help="Comma-separated L_loc variants to keep besides baselines (e.g. 'union-softplus'; default: all)",
+    )
+    parser.add_argument(
+        "--lambdas", default="",
+        help="Comma-separated λ values to keep (0 = baseline; default: all)",
     )
     parser.add_argument("--n-boot", type=int, default=1000)
     args = parser.parse_args()
 
-    runs = collect_runs(args.root)
+    runs = collect_runs(args.roots)
     if runs.empty:
-        raise SystemExit(f"No runs with res/config.json found in {args.root}")
+        raise SystemExit(f"No runs with res/config.json found in {args.roots}")
+    included = [p.strip() for p in args.include.split(",") if p.strip()]
+    if included:
+        runs = runs[runs["run"].apply(lambda name: any(fnmatch(name, p) for p in included))]
+    variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    if variants:
+        runs = runs[(runs["lambda"] == 0) | runs["variant"].isin(variants)]
+    lambdas = [float(v) for v in args.lambdas.split(",") if v.strip()]
+    if lambdas:
+        runs = runs[runs["lambda"].isin(lambdas)]
     excluded = [p.strip() for p in args.exclude.split(",") if p.strip()]
     if excluded:
         drop = runs["run"].apply(lambda name: any(fnmatch(name, p) for p in excluded))
@@ -70,7 +96,7 @@ def main():
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     runs.drop(columns=["loss"]).to_csv(output / "runs.csv", index=False)
-    print(runs[["run", "arch", "lambda", "seed"]].to_string(index=False))
+    print(runs[["source", "run", "arch", "variant", "lambda", "seed"]].to_string(index=False))
 
     methods = ["gradcam", "occlusion"] if args.split == "test" else ["gradcam"]
     rq1_models = [m.strip() for m in args.rq1_models.split(",") if m.strip()]
@@ -96,9 +122,11 @@ def main():
     if args.split == "test":
         paired = rq2.paired_table(runs, n_boot=args.n_boot)  # findings come from the prediction files
         per_finding = rq2.per_finding_table(runs)
+        summary = rq2.seed_summary(paired)
         paired.to_csv(output / "rq2_paired.csv", index=False)
         per_finding.to_csv(output / "rq2_per_finding.csv", index=False)
-        report = rq2.to_markdown(paired, per_finding)
+        summary.to_csv(output / "rq2_seed_summary.csv", index=False)
+        report = rq2.to_markdown(paired, per_finding, summary)
         (output / "rq2.md").write_text(report, encoding="utf-8")
         print(report)
 

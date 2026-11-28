@@ -75,7 +75,9 @@ def main():
         help=(
             "gradcam: last layer (equals the CAM that L_loc optimizes); "
             "gradcam_penultimate: layer3/denseblock3/second-to-last ViT block; "
-            "occlusion: gradient-free, independent of the loss."
+            "occlusion: gradient-free, independent of the loss; "
+            "chefer / rollout: ViT attention (Chefer et al. 2021 / Abnar & Zuidema 2020), "
+            "the only methods for ViT-CLS (vit_b_16)."
         ),
     )
     parser.add_argument("--occlusion-patch", type=int, default=32)

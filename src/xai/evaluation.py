@@ -13,12 +13,13 @@ from src.metrics.localization import (
     pointing_game,
     resize_heatmap,
 )
+from src.xai.attention import ATTENTION_METHODS, AttentionExplainer
 from src.xai.gradcam import GradCAM
 from src.xai.occlusion import box_occlusion_drops, occlusion_maps
 from src.xai.priors import pool_to_grid
 
 
-ATTRIBUTION_METHODS = ("gradcam", "gradcam_penultimate", "occlusion")
+ATTRIBUTION_METHODS = ("gradcam", "gradcam_penultimate", "occlusion") + ATTENTION_METHODS
 
 # Columns summarized per finding when present in the records.
 SUMMARY_METRICS = (
@@ -46,6 +47,9 @@ class _Attributor:
         self.model = model
         self.occlusion_kwargs = occlusion_kwargs or {}
         self.gradcam = None
+        self.attention = None
+        if method in ATTENTION_METHODS:
+            self.attention = AttentionExplainer(model, model_name, method)
         if method.startswith("gradcam"):
             layer = "penultimate" if method == "gradcam_penultimate" else "last"
             self.gradcam = GradCAM(model, model_name, target_layer=layer)
@@ -54,6 +58,9 @@ class _Attributor:
         if self.gradcam is not None:
             cams, _ = self.gradcam.generate(images, class_idx=class_idx)
             return cams
+        if self.attention is not None:
+            maps, _ = self.attention.generate(images, class_idx=class_idx)
+            return maps
         return occlusion_maps(self.model, images, class_idx, **self.occlusion_kwargs)
 
     def close(self):
