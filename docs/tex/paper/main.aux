@@ -53,7 +53,7 @@
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Training recipes (LR: learning rate; WD: weight decay). Every run uses AdamW, batch size 16, AMP, no augmentation, and checkpoint selection by validation macro-AUROC.}}{4}{}\protected@file@percent }
 \newlabel{tab:training-settings}{{I}{4}{}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Evaluation Metrics}{4}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Classification-only ($\mathcal  {L}_{\mathrm  {cls}}$, $\lambda =0$) and guided ($\mathcal  {L}_{\mathrm  {cls}}+\lambda \mathcal  {L}_{\mathrm  {loc}}$, $\lambda =1$) models on the official test set. Rows give the mean $\pm $ standard deviation (SD) over seeds (ResNet-50 and DenseNet-121: 42, 43, 44; ViT-GAP: 42, 43). $\Delta $ is the mean of per-pair differences, each pair sharing backbone and seed, followed by the number of pairs with a positive difference. Drop-in: logit drop when the box is hidden, normalized by the run's logit SD. The $\lambda =0$ rows are the RQ1 baselines. Localization on 2,053 positive pairs, macro over 14 findings. References for EIB: uniform 0.039, anatomical prior 0.147.}}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Classification-only ($\mathcal  {L}_{\mathrm  {cls}}$, $\lambda =0$) and guided ($\mathcal  {L}_{\mathrm  {cls}}+\lambda \mathcal  {L}_{\mathrm  {loc}}$, $\lambda =1$) models on the official test set. Rows give the mean $\pm $ standard deviation (SD) over runs. $\Delta $ is the mean paired difference (guided minus control), followed by the number of pairs with a positive difference. Drop-in: logit drop when the box is hidden, normalized by the run's logit SD. The $\lambda =0$ rows are the RQ1 baselines. Localization on 2,053 positive pairs, macro over 14 findings. References for EIB: uniform 0.039, anatomical prior 0.147.}}{5}{}\protected@file@percent }
 \newlabel{tab:main}{{II}{5}{}{table.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Choice of $\lambda $}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {V}Results}{5}{}\protected@file@percent }
@@ -61,11 +61,11 @@
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces RQ1: Spearman correlation of AUROC with localization (EIB, Pointing Game) across the six CNN baseline runs, computed within each finding and averaged over the 14 findings (95\% bootstrap interval over findings). Pooled: across all run--finding pairs.}}{5}{}\protected@file@percent }
 \newlabel{tab:rq1corr}{{III}{5}{}{table.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}RQ2: Effect of the Location-Aware Loss}{5}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces ResNet-50, seed 42, on three test images with one positive finding each (green: consensus box). Columns compare the classification-only model ($\mathcal  {L}_{\mathrm  {cls}}$) with the guided model ($+\lambda \mathcal  {L}_{\mathrm  {loc}}$, $\lambda =1$) under Grad-CAM and occlusion; $p$ is the predicted probability of each model, and EIB is the score used in Table~\ref {tab:main}. For the large, anatomically fixed findings (cardiomegaly, aortic enlargement), guidance moves the Grad-CAM peak into the box (EIB 0.19$\to $0.84 and 0.06$\to $0.90), while occlusion improves far less (0.23$\to $0.31 and 0.08$\to $0.27). For a small nodule, neither method localizes the finding.}}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces ResNet-50 on three test images with one positive finding each (green: consensus box). Columns compare the classification-only model ($\mathcal  {L}_{\mathrm  {cls}}$) with the guided model ($+\lambda \mathcal  {L}_{\mathrm  {loc}}$, $\lambda =1$) under Grad-CAM and occlusion; $p$ is the predicted probability of each model, and EIB is the score used in Table~\ref {tab:main}. For the large, anatomically fixed findings (cardiomegaly, aortic enlargement), guidance moves the Grad-CAM peak into the box (EIB 0.19$\to $0.84 and 0.06$\to $0.90), while occlusion improves far less (0.23$\to $0.31 and 0.08$\to $0.27). For a small nodule, neither method localizes the finding.}}{6}{}\protected@file@percent }
 \newlabel{fig:cases}{{3}{6}{}{figure.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces RQ1: per-finding AUROC and occlusion EIB of the six CNN baselines (one point per run and finding). Dashed: pooled least-squares fit; solid segments: fit within each finding. Three findings that span the AUROC range are coloured; the other eleven are grey.}}{6}{}\protected@file@percent }
 \newlabel{fig:rq1}{{4}{6}{}{figure.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Ablation of the localization target $G$ (ResNet-50, seed 44, one run each), relative to the seed-44 baseline. Brackets: 95\% image-level bootstrap interval. $^{*}$Default target, i.e., the ResNet-50 seed-44 pair of Table~\ref {tab:main}.}}{6}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Ablation of the localization target $G$ (ResNet-50, one run each), relative to the matching control run. Brackets: 95\% image-level bootstrap interval. $^{*}$Default target, i.e., the corresponding ResNet-50 pair of Table~\ref {tab:main}.}}{6}{}\protected@file@percent }
 \newlabel{tab:ablation}{{IV}{6}{}{table.4}{}}
 \citation{lanfredi2023}
 \citation{nguyen2022}
@@ -76,13 +76,13 @@
 \bibcite{li2018}{5}
 \bibcite{lanfredi2023}{6}
 \bibcite{irvin2019}{7}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces RQ2: EIB gain of the guided model per finding against the mean test box area, for Grad-CAM (a) and occlusion (b). Points: mean over the eight backbone--seed pairs; whiskers: $\pm 1$ SD. Orange: findings at a fixed anatomical position.}}{7}{}\protected@file@percent }
+\bibcite{pham2022}{8}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces RQ2: EIB gain of the guided model per finding against the mean test box area, for Grad-CAM (a) and occlusion (b). Points: mean over the eight pairs; whiskers: $\pm 1$ SD. Orange: findings at a fixed anatomical position.}}{7}{}\protected@file@percent }
 \newlabel{fig:rq2}{{5}{7}{}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{7}{}\protected@file@percent }
 \newlabel{sec:limitations}{{VI}{7}{}{section.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
-\bibcite{pham2022}{8}
 \bibcite{arun2021}{9}
 \bibcite{choe2020}{10}
 \bibcite{wollek2023}{11}
