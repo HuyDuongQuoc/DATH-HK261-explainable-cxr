@@ -36,7 +36,7 @@
 \citation{selvaraju2017}
 \citation{zeiler2014}
 \citation{rao2023}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview. (0) Three radiologists annotate each training image; the label $y$ is the majority vote and the union of the readers' boxes gives the mask $U$. (1) A backbone with a linear head yields the class activation map $A_c$, whose spatial mean is the logit. (2) Training minimizes $\mathcal  {L}_{\mathrm  {cls}}+\lambda \mathcal  {L}_{\mathrm  {loc}}$, with $\lambda =0$ for the control and $\lambda =1$ for the guided model. (3) The checkpoint selected on validation predicts from the radiograph alone; test boxes are used only to score classification and the localization of Grad-CAM and occlusion maps.}}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview. (0) Three radiologists annotate each training image; the label $y$ is the majority vote and the union of the readers' boxes gives the mask $U$. (1) A backbone with a linear head yields the class activation map $A_c$, whose spatial mean is the logit. (2) Training minimizes $\mathcal  {L}_{\mathrm  {cls}}+\lambda \mathcal  {L}_{\mathrm  {loc}}$, with $\lambda =0$ for the control and $\lambda =1$ for the guided model. (3) The checkpoint selected on validation predicts from the radiograph alone; test boxes are used only to score classification and the localization of Grad-CAM and occlusion maps. Blue: classification path; orange: localization path. Images: a training image with three readers' boxes (top) and a test image (bottom).}}{3}{}\protected@file@percent }
 \newlabel{fig:framework}{{1}{3}{}{figure.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Classification Backbones}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Grad-CAM-Based Visual Explanation}{3}{}\protected@file@percent }
@@ -75,13 +75,13 @@
 \bibcite{nguyen2022}{4}
 \bibcite{li2018}{5}
 \bibcite{lanfredi2023}{6}
+\bibcite{irvin2019}{7}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces RQ2: EIB gain of the guided model per finding against the mean test box area, for Grad-CAM (a) and occlusion (b). Points: mean over the eight backbone--seed pairs; whiskers: $\pm 1$ SD. Orange: findings at a fixed anatomical position.}}{7}{}\protected@file@percent }
 \newlabel{fig:rq2}{{5}{7}{}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{7}{}\protected@file@percent }
 \newlabel{sec:limitations}{{VI}{7}{}{section.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
-\bibcite{irvin2019}{7}
 \bibcite{pham2022}{8}
 \bibcite{arun2021}{9}
 \bibcite{choe2020}{10}

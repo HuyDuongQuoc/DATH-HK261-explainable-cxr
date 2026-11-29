@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 11:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 11:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -344,12 +344,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-<paper/framework_canva.pdf, id=17, 1263.72125pt x 647.41875pt>
-File: paper/framework_canva.pdf Graphic file (type pdf)
-<use paper/framework_canva.pdf>
-Package pdftex.def Info: paper/framework_canva.pdf  used on input line 98.
-(pdftex.def)             Requested size: 490.19843pt x 251.1389pt.
- [2] [3 <./paper/framework_canva.pdf>]
+<paper/framework.pdf, id=17, 517.45322pt x 247.34264pt>
+File: paper/framework.pdf Graphic file (type pdf)
+<use paper/framework.pdf>
+Package pdftex.def Info: paper/framework.pdf  used on input line 98.
+(pdftex.def)             Requested size: 490.19843pt x 234.32124pt.
+ [2] [3 <./paper/framework.pdf>]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 16
 0.
 
@@ -361,18 +361,18 @@ Underfull \hbox (badness 2409) in paragraph at lines 160--161
 /n/10 pre-serves
  []
 
-<paper/data_overview.pdf, id=77, 252.945pt x 184.28851pt>
+<paper/data_overview.pdf, id=222, 252.945pt x 184.28851pt>
 File: paper/data_overview.pdf Graphic file (type pdf)
 <use paper/data_overview.pdf>
 Package pdftex.def Info: paper/data_overview.pdf  used on input line 168.
 (pdftex.def)             Requested size: 252.0pt x 183.60474pt.
-<paper/case_study.pdf, id=78, 520.34402pt x 369.29971pt>
+<paper/case_study.pdf, id=223, 520.34402pt x 369.29971pt>
 File: paper/case_study.pdf Graphic file (type pdf)
 <use paper/case_study.pdf>
 Package pdftex.def Info: paper/case_study.pdf  used on input line 222.
 (pdftex.def)             Requested size: 474.71906pt x 336.93669pt.
 [4 <./paper/data_overview.pdf>]
-<paper/rq1_within_finding.pdf, id=145, 252.945pt x 177.0615pt>
+<paper/rq1_within_finding.pdf, id=290, 252.945pt x 177.0615pt>
 File: paper/rq1_within_finding.pdf Graphic file (type pdf)
 <use paper/rq1_within_finding.pdf>
 Package pdftex.def Info: paper/rq1_within_finding.pdf  used on input line 275.
@@ -382,10 +382,10 @@ Package pdftex.def Info: paper/rq1_within_finding.pdf  used on input line 275.
 LaTeX Warning: Text page 6 contains only floats.
 
 
-Underfull \vbox (badness 3460) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6 <./paper/case_study.pdf> <./paper/rq1_within_finding.pdf>]
-<paper/rq2_gain_by_finding.pdf, id=325, 252.945pt x 158.99399pt>
+<paper/rq2_gain_by_finding.pdf, id=471, 252.945pt x 158.99399pt>
 File: paper/rq2_gain_by_finding.pdf Graphic file (type pdf)
 <use paper/rq2_gain_by_finding.pdf>
 Package pdftex.def Info: paper/rq2_gain_by_finding.pdf  used on input line 312.
@@ -417,8 +417,8 @@ L3 programming layer <2026-03-20>
  ) 
 Here is how much of TeX's memory you used:
  4693 strings out of 468489
- 72001 string characters out of 5440513
- 507900 words of memory out of 6000000
+ 71959 string characters out of 5440513
+ 513184 words of memory out of 6000000
  33539 multiletter control sequences out of 15000+600000
  743351 words of font info for 161 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
@@ -443,10 +443,10 @@ nts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 /times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper/main.pdf (8 pages, 2189578 bytes).
+Output written on paper/main.pdf (8 pages, 2017762 bytes).
 PDF statistics:
- 481 PDF objects out of 1000 (max. 8388607)
- 176 compressed objects within 2 object streams
+ 626 PDF objects out of 1000 (max. 8388607)
+ 191 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  26 words of extra memory for PDF output out of 10000 (max. 10000000)
 

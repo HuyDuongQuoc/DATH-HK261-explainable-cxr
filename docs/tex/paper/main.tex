@@ -91,12 +91,12 @@ Given a frontal chest radiograph $x_i$, the classifier produces 14 logits $z_{ic
 
 \begin{figure*}[t]
 \centering
-\IfFileExists{paper/framework_canva.pdf}{
-\includegraphics[width=0.95\textwidth]{paper/framework_canva.pdf}
+\IfFileExists{paper/framework.pdf}{
+\includegraphics[width=0.95\textwidth]{paper/framework.pdf}
 }{
-\includegraphics[width=0.95\textwidth]{framework_canva.pdf}
+\includegraphics[width=0.95\textwidth]{framework.pdf}
 }
-\caption{Overview. (0) Three radiologists annotate each training image; the label $y$ is the majority vote and the union of the readers' boxes gives the mask $U$. (1) A backbone with a linear head yields the class activation map $A_c$, whose spatial mean is the logit. (2) Training minimizes $\mathcal{L}_{\mathrm{cls}}+\lambda\mathcal{L}_{\mathrm{loc}}$, with $\lambda=0$ for the control and $\lambda=1$ for the guided model. (3) The checkpoint selected on validation predicts from the radiograph alone; test boxes are used only to score classification and the localization of Grad-CAM and occlusion maps.}
+\caption{Overview. (0) Three radiologists annotate each training image; the label $y$ is the majority vote and the union of the readers' boxes gives the mask $U$. (1) A backbone with a linear head yields the class activation map $A_c$, whose spatial mean is the logit. (2) Training minimizes $\mathcal{L}_{\mathrm{cls}}+\lambda\mathcal{L}_{\mathrm{loc}}$, with $\lambda=0$ for the control and $\lambda=1$ for the guided model. (3) The checkpoint selected on validation predicts from the radiograph alone; test boxes are used only to score classification and the localization of Grad-CAM and occlusion maps. Blue: classification path; orange: localization path. Images: a training image with three readers' boxes (top) and a test image (bottom).}
 \label{fig:framework}
 \end{figure*}
 

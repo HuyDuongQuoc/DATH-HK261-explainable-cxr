@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795925945.62997 "paper/main.tex" "paper/main.pdf" "main" 1795925945.98464 0
+["pdflatex"] 1795927360.53472 "paper/main.tex" "paper/main.pdf" "main" 1795927360.90226 0
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1795478400 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -101,9 +101,9 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795887980 3334714 a538a6cc0ea6544331ccfc1a296abd6c ""
   "paper/case_study.pdf" 1795889490.22196 1591758 aa218a2eaafdcbf50702e61dd212aae8 ""
   "paper/data_overview.pdf" 1795895146.86062 22613 e4752e029e1dd2a79fffeb27aa8cf009 ""
-  "paper/framework_canva.pdf" 1795894856.46568 270233 1144cfdc8a82e51c201fb94a743d8e36 ""
-  "paper/main.aux" 1795925945.89789 8812 8783d6052756add05a0a6c5c324eede0 "pdflatex"
-  "paper/main.tex" 1795925945.11568 42597 f1feacc738fdddd51dcae9d7bc1ac7e7 ""
+  "paper/framework.pdf" 1795927344.72045 105094 26a0f2c73e97d64cfb22e5f5e8afa973 ""
+  "paper/main.aux" 1795927360.81432 8950 ce22133e685da47632790c865199ea47 "pdflatex"
+  "paper/main.tex" 1795927359.93259 42717 a9c4416e4df8a1234e2ec90a1a4423c2 ""
   "paper/rq1_within_finding.pdf" 1795925929.61084 28964 726942491194612308a4eae41296e956 ""
   "paper/rq2_gain_by_finding.pdf" 1795925930.00982 24251 ee13b954b5ba0b98b169f1cc04b6b343 ""
   (generated)
