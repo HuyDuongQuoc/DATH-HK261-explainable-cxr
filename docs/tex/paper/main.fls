@@ -235,6 +235,14 @@ INPUT /usr/share/texlive/texmf-dist/fonts/vf/adobe/times/ptmrc8t.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmr8r.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
+INPUT ./paper/rq1_within_finding.pdf
+INPUT ./paper/rq1_within_finding.pdf
+INPUT ./paper/rq1_within_finding.pdf
+INPUT ./paper/rq1_within_finding.pdf
+INPUT ./paper/rq2_gain_by_finding.pdf
+INPUT ./paper/rq2_gain_by_finding.pdf
+INPUT ./paper/rq2_gain_by_finding.pdf
+INPUT ./paper/rq2_gain_by_finding.pdf
 INPUT paper/main.aux
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb

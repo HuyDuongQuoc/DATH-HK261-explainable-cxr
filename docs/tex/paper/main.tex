@@ -12,6 +12,9 @@
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
 \begin{document}
 
 \title{Beyond Classification: Evaluating Localization and Spatial Supervision in Chest Radiographs}
@@ -261,7 +264,18 @@ Grad-CAM & $-0.11$ [$-0.34$, 0.11] & $-0.05$ [$-0.29$, 0.19] & 0.68 \\
 \end{center}
 \end{table}
 
-The architecture-level view mixes findings of very different difficulty. Pooling all 84 run--finding pairs, AUROC and occlusion EIB are strongly correlated (Spearman 0.66), but this mainly reflects that easy findings are both well classified and well localized. Table~\ref{tab:rq1corr} reports the correlations within each finding across the six CNN baseline runs. For occlusion, the mean Spearman correlation between AUROC and EIB is $-0.00$ (95\% CI $-0.20$ to 0.20), and between AUROC and Pointing Game it is 0.03 ($-0.27$ to 0.30). With Grad-CAM, the correlation between AUROC and EIB is $-0.11$ ($-0.34$ to 0.11). For a given finding, the run that classifies better is therefore not the run that localizes better. With six runs per finding these tests have limited power. A null correlation is not evidence of independence, but it gives no support for selecting a backbone for its explanations by its AUROC.
+The architecture-level view mixes findings of very different difficulty. Pooling all 84 run--finding pairs, AUROC and occlusion EIB are strongly correlated (Spearman 0.66), but this mainly reflects that easy findings are both well classified and well localized. Table~\ref{tab:rq1corr} reports the correlations within each finding across the six CNN baseline runs. For occlusion, the mean Spearman correlation between AUROC and EIB is $-0.00$ (95\% CI $-0.20$ to 0.20), and between AUROC and Pointing Game it is 0.03 ($-0.27$ to 0.30). With Grad-CAM, the correlation between AUROC and EIB is $-0.11$ ($-0.34$ to 0.11). Fig.~\ref{fig:rq1} shows both views: the pooled trend comes from differences between findings, while the segments within each finding are flat or point in either direction. For a given finding, the run that classifies better is therefore not the run that localizes better. With six runs per finding these tests have limited power. A null correlation is not evidence of independence, but it gives no support for selecting a backbone for its explanations by its AUROC.
+
+\begin{figure}[!t]
+\centering
+\IfFileExists{paper/rq1_within_finding.pdf}{
+\includegraphics[width=\columnwidth]{paper/rq1_within_finding.pdf}
+}{
+\includegraphics[width=\columnwidth]{rq1_within_finding.pdf}
+}
+\caption{RQ1: per-finding AUROC and occlusion EIB of the six CNN baselines (one point per run and finding). Dashed: pooled least-squares fit; solid segments: fit within each finding. Three findings that span the AUROC range are coloured; the other eleven are grey.}
+\label{fig:rq1}
+\end{figure}
 
 \subsection{RQ2: Effect of the Location-Aware Loss}
 Table~\ref{tab:main} ($\Delta$ rows) reports paired differences; Table~\ref{tab:ablation} varies the localization target. Macro-AUROC does not decrease in any of the eight pairs ($+0.002$ to $+0.047$). Its 95\% interval excludes zero in five pairs and touches zero in the other three (ResNet-50 seeds 42 and 43, DenseNet-121 seed 44). AP increases in all eight pairs, by 0.016 to 0.062.
@@ -287,13 +301,24 @@ Soft $S$ & .017 [.010, .025] & .031 & .027 & .112 & .140 \\
 
 Under occlusion, EIB increases in all eight pairs, by 0.009 to 0.031, and every interval excludes zero. Pointing Game also increases in all eight pairs, by 0.004 to 0.078, with intervals excluding zero in five. Hiding the box costs the guided models more logit in every pair (normalized drop-in $+0.06$ to $+0.33$), which indicates that their predictions rely more on the annotated region. Grad-CAM EIB rises by 0.139 to 0.176, about six times the occlusion gain. Because the loss directly optimizes this map, we read the Grad-CAM gain as an upper bound on what guidance achieves and the occlusion gain as the more conservative estimate. In absolute terms, guided occlusion EIB ranges from 0.099 to 0.140, below the anatomical prior (0.147) for all eight guided models.
 
-The gains are largest for large, anatomically fixed findings. Averaged over the eight pairs, Grad-CAM EIB rises by 0.55 for cardiomegaly and 0.47 for aortic enlargement, but only by 0.04 to 0.05 for calcification, pleural thickening, and pneumothorax, which are small (Fig.~\ref{fig:data}b), scattered, or rare. Fig.~\ref{fig:cases} shows this pattern on three test images. Changing the localization target alters the size of the gains but not their direction (Table~\ref{tab:ablation}). With the majority target, occlusion EIB rises by 0.016 and AUROC is unchanged ($-0.002$, interval including zero); the soft target gives the largest occlusion gain (0.031). Each target was trained once on one seed, so we read these differences as a sensitivity check rather than a ranking of targets.
+The gains are largest for large, anatomically fixed findings. Averaged over the eight pairs, Grad-CAM EIB rises by 0.55 for cardiomegaly and 0.47 for aortic enlargement, but only by 0.04 to 0.05 for calcification, pleural thickening, and pneumothorax, which are small (Fig.~\ref{fig:data}b), scattered, or rare. Fig.~\ref{fig:cases} shows this pattern on three test images. Fig.~\ref{fig:rq2} relates the gains to box size. Grad-CAM gains grow with the mean box area (Spearman 0.75 over the 14 findings), but occlusion gains are concentrated in the two findings at a fixed anatomical position, aortic enlargement ($+0.11$) and cardiomegaly ($+0.09$). Interstitial lung disease, whose boxes are the second largest, gains almost nothing under occlusion ($+0.003$). Changing the localization target alters the size of the gains but not their direction (Table~\ref{tab:ablation}). With the majority target, occlusion EIB rises by 0.016 and AUROC is unchanged ($-0.002$, interval including zero); the soft target gives the largest occlusion gain (0.031). Each target was trained once on one seed, so we read these differences as a sensitivity check rather than a ranking of targets.
+
+\begin{figure}[!t]
+\centering
+\IfFileExists{paper/rq2_gain_by_finding.pdf}{
+\includegraphics[width=\columnwidth]{paper/rq2_gain_by_finding.pdf}
+}{
+\includegraphics[width=\columnwidth]{rq2_gain_by_finding.pdf}
+}
+\caption{RQ2: EIB gain of the guided model per finding against the mean test box area, for Grad-CAM (a) and occlusion (b). Points: mean over the eight backbone--seed pairs; whiskers: $\pm1$ SD. Orange: findings at a fixed anatomical position.}
+\label{fig:rq2}
+\end{figure}
 
 \section{Discussion}
 \label{sec:limitations}
 \textbf{Classification is a poor proxy for explanation quality.} RQ1 shows that the better classifier, within a finding, is not the better localizer, and that even the architecture-level ranking flips between Grad-CAM and occlusion. Reports that pair a high AUROC with a few convincing heatmaps therefore do not establish localization. Explanations should be scored per finding, against references such as the uniform level and an anatomical prior, and with more than one attribution method.
 
-\textbf{Guidance helps, but less than Grad-CAM suggests.} The location-aware loss improved every localization measure in every pair without a loss of AUROC, which agrees with the small classification cost reported for ellipse supervision of chest X-ray classifiers by Bigolin Lanfredi et al.~\cite{lanfredi2023}. The size of the improvement depends strongly on how it is measured. Grad-CAM, the map the loss optimizes, suggests a large change; occlusion suggests a modest one that leaves explanations close to an image-independent prior. The guided models may have learned mainly \emph{where} findings usually are rather than where they are in a given image. Our data cannot separate these two explanations; we state it as a hypothesis, not a conclusion.
+\textbf{Guidance helps, but less than Grad-CAM suggests.} The location-aware loss improved every localization measure in every pair without a loss of AUROC, which agrees with the small classification cost reported for ellipse supervision of chest X-ray classifiers by Bigolin Lanfredi et al.~\cite{lanfredi2023}. The size of the improvement depends strongly on how it is measured. Grad-CAM, the map the loss optimizes, suggests a large change; occlusion suggests a modest one that leaves explanations close to an image-independent prior. The guided models may have learned mainly \emph{where} findings usually are rather than where they are in a given image. Fig.~\ref{fig:rq2}b is consistent with this: the occlusion gain is large only for the two findings with a fixed location, not for large but diffuse findings such as interstitial lung disease. Our data cannot separate these two explanations; we state it as a hypothesis, not a conclusion.
 
 \textbf{Limitations.} (i) ResNet-50 and DenseNet-121 have three seeds and ViT-GAP two. The bootstrap intervals capture test-set sampling, not training variability; the consistent sign over the eight pairs is the main evidence. (ii) $\lambda$ was chosen on one backbone and one seed, with a selection rule revised after viewing validation results. (iii) All maps are coarse ($7\times7$ for occlusion and the CNNs) and images are $224\times224$; the main runs use the union target and softplus energy, and the majority and soft targets were compared on one ResNet-50 seed only (Table~\ref{tab:ablation}). (iv) We use one dataset; the test labels come from a consensus process that differs from the training annotation~\cite{nguyen2022}. A multi-seed $\lambda$ sweep, a higher-resolution ResNet, and further ViT-GAP seeds are left for future work.
 

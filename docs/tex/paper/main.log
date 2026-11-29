@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 03:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 11:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -287,20 +287,20 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 (paper/main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
+LaTeX Font Info:    ... okay on input line 18.
 
 -- Lines per column: 56 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -325,13 +325,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 50.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 50.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -347,16 +347,16 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 <paper/framework_canva.pdf, id=17, 1263.72125pt x 647.41875pt>
 File: paper/framework_canva.pdf Graphic file (type pdf)
 <use paper/framework_canva.pdf>
-Package pdftex.def Info: paper/framework_canva.pdf  used on input line 95.
+Package pdftex.def Info: paper/framework_canva.pdf  used on input line 98.
 (pdftex.def)             Requested size: 490.19843pt x 251.1389pt.
  [2] [3 <./paper/framework_canva.pdf>]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 15
-7.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 16
+0.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
-Underfull \hbox (badness 2409) in paragraph at lines 157--158
+Underfull \hbox (badness 2409) in paragraph at lines 160--161
 []\T1/ptm/m/n/10 The pro-to-col \T1/pcr/m/n/10 vindr_s8515_exttest_v1 \T1/ptm/m
 /n/10 pre-serves
  []
@@ -364,18 +364,35 @@ Underfull \hbox (badness 2409) in paragraph at lines 157--158
 <paper/data_overview.pdf, id=77, 252.945pt x 184.28851pt>
 File: paper/data_overview.pdf Graphic file (type pdf)
 <use paper/data_overview.pdf>
-Package pdftex.def Info: paper/data_overview.pdf  used on input line 165.
+Package pdftex.def Info: paper/data_overview.pdf  used on input line 168.
 (pdftex.def)             Requested size: 252.0pt x 183.60474pt.
 <paper/case_study.pdf, id=78, 520.34402pt x 369.29971pt>
 File: paper/case_study.pdf Graphic file (type pdf)
 <use paper/case_study.pdf>
-Package pdftex.def Info: paper/case_study.pdf  used on input line 219.
+Package pdftex.def Info: paper/case_study.pdf  used on input line 222.
 (pdftex.def)             Requested size: 474.71906pt x 336.93669pt.
-[4 <./paper/data_overview.pdf>] [5]
+[4 <./paper/data_overview.pdf>]
+<paper/rq1_within_finding.pdf, id=145, 252.945pt x 177.0615pt>
+File: paper/rq1_within_finding.pdf Graphic file (type pdf)
+<use paper/rq1_within_finding.pdf>
+Package pdftex.def Info: paper/rq1_within_finding.pdf  used on input line 275.
+(pdftex.def)             Requested size: 252.0pt x 176.40451pt.
+ [5]
+
+LaTeX Warning: Text page 6 contains only floats.
+
+
 Underfull \vbox (badness 3460) has occurred while \output is active []
 
- [6 <./paper/case_study.pdf>]
-Underfull \hbox (badness 1365) in paragraph at lines 321--322
+ [6 <./paper/case_study.pdf> <./paper/rq1_within_finding.pdf>]
+<paper/rq2_gain_by_finding.pdf, id=325, 252.945pt x 158.99399pt>
+File: paper/rq2_gain_by_finding.pdf Graphic file (type pdf)
+<use paper/rq2_gain_by_finding.pdf>
+Package pdftex.def Info: paper/rq2_gain_by_finding.pdf  used on input line 312.
+
+(pdftex.def)             Requested size: 252.0pt x 158.40405pt.
+ [7 <./paper/rq2_gain_by_finding.pdf>]
+Underfull \hbox (badness 1365) in paragraph at lines 346--347
 []\T1/ptm/m/n/8 G. Huang, Z. Liu, L. van der Maaten, and K. Q. Wein-berger,
  []
 
@@ -390,17 +407,19 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[7] (paper/main.aux)
+[8
+
+] (paper/main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4677 strings out of 468489
- 71440 string characters out of 5440513
- 509807 words of memory out of 6000000
- 33523 multiletter control sequences out of 15000+600000
+ 4693 strings out of 468489
+ 72001 string characters out of 5440513
+ 507900 words of memory out of 6000000
+ 33539 multiletter control sequences out of 15000+600000
  743351 words of font info for 161 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
  57i,11n,65p,1521b,336s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -424,10 +443,10 @@ nts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 /times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper/main.pdf (7 pages, 2142718 bytes).
+Output written on paper/main.pdf (8 pages, 2189578 bytes).
 PDF statistics:
- 339 PDF objects out of 1000 (max. 8388607)
- 152 compressed objects within 2 object streams
+ 481 PDF objects out of 1000 (max. 8388607)
+ 176 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 16 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 26 words of extra memory for PDF output out of 10000 (max. 10000000)
 

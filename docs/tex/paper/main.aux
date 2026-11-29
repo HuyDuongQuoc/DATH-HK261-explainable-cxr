@@ -63,10 +63,10 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}RQ2: Effect of the Location-Aware Loss}{5}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces ResNet-50, seed 42, on three test images with one positive finding each (green: consensus box). Columns compare the classification-only model ($\mathcal  {L}_{\mathrm  {cls}}$) with the guided model ($+\lambda \mathcal  {L}_{\mathrm  {loc}}$, $\lambda =1$) under Grad-CAM and occlusion; $p$ is the predicted probability of each model, and EIB is the score used in Table~\ref {tab:main}. For the large, anatomically fixed findings (cardiomegaly, aortic enlargement), guidance moves the Grad-CAM peak into the box (EIB 0.19$\to $0.84 and 0.06$\to $0.90), while occlusion improves far less (0.23$\to $0.31 and 0.08$\to $0.27). For a small nodule, neither method localizes the finding.}}{6}{}\protected@file@percent }
 \newlabel{fig:cases}{{3}{6}{}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces RQ1: per-finding AUROC and occlusion EIB of the six CNN baselines (one point per run and finding). Dashed: pooled least-squares fit; solid segments: fit within each finding. Three findings that span the AUROC range are coloured; the other eleven are grey.}}{6}{}\protected@file@percent }
+\newlabel{fig:rq1}{{4}{6}{}{figure.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Ablation of the localization target $G$ (ResNet-50, seed 44, one run each), relative to the seed-44 baseline. Brackets: 95\% image-level bootstrap interval. $^{*}$Default target, i.e., the ResNet-50 seed-44 pair of Table~\ref {tab:main}.}}{6}{}\protected@file@percent }
 \newlabel{tab:ablation}{{IV}{6}{}{table.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{6}{}\protected@file@percent }
-\newlabel{sec:limitations}{{VI}{6}{}{section.6}{}}
 \citation{lanfredi2023}
 \citation{nguyen2022}
 \bibcite{oakden2020}{1}
@@ -75,6 +75,12 @@
 \bibcite{nguyen2022}{4}
 \bibcite{li2018}{5}
 \bibcite{lanfredi2023}{6}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces RQ2: EIB gain of the guided model per finding against the mean test box area, for Grad-CAM (a) and occlusion (b). Points: mean over the eight backbone--seed pairs; whiskers: $\pm 1$ SD. Orange: findings at a fixed anatomical position.}}{7}{}\protected@file@percent }
+\newlabel{fig:rq2}{{5}{7}{}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{7}{}\protected@file@percent }
+\newlabel{sec:limitations}{{VI}{7}{}{section.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
 \bibcite{irvin2019}{7}
 \bibcite{pham2022}{8}
 \bibcite{arun2021}{9}
@@ -92,6 +98,4 @@
 \bibcite{zeiler2014}{21}
 \bibcite{loshchilov2019}{22}
 \bibcite{zhang2018}{23}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
-\gdef \@abspage@last{7}
+\gdef \@abspage@last{8}

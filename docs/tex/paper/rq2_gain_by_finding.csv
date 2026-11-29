@@ -1,0 +1,16 @@
+,box_area_pct,gradcam_mean,gradcam_sd,occlusion_mean,occlusion_sd
+Aortic enlargement,4.32,0.4675,0.0861,0.1124,0.0722
+Atelectasis,2.11,0.0782,0.0235,0.0028,0.0202
+Calcification,0.66,0.0356,0.0263,0.0068,0.0055
+Cardiomegaly,9.83,0.5505,0.1254,0.0931,0.0538
+Consolidation,4.51,0.1635,0.035,0.0173,0.0179
+ILD,7.8,0.1483,0.0131,0.003,0.0281
+Infiltration,5.18,0.1836,0.035,0.013,0.0104
+Lung Opacity,2.12,0.0931,0.0275,0.0095,0.0116
+MACRO,,,,0.0235,0.0078
+Nodule/Mass,1.9,0.0708,0.0235,0.0048,0.007
+Other lesion,3.46,0.0626,0.0132,0.0035,0.0108
+Pleural effusion,4.22,0.1352,0.0242,0.0267,0.0301
+Pleural thickening,1.15,0.0393,0.0109,0.0103,0.0118
+Pneumothorax,5.15,0.0455,0.0319,0.0223,0.0263
+Pulmonary fibrosis,2.63,0.1189,0.0225,0.004,0.0183
