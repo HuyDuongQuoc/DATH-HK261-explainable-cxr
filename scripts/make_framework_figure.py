@@ -155,6 +155,8 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT.with_suffix(".pdf"))
     fig.savefig(OUT.with_suffix(".png"), dpi=220)
+    with plt.rc_context({"svg.fonttype": "none"}):  # keep text editable in Inkscape/Figma
+        fig.savefig(OUT.with_suffix(".svg"))
     print("saved", OUT.with_suffix(".pdf"))
 
 
