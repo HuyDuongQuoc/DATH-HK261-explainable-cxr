@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 23:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.29)  30 NOV 2026 00:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**paper/main.tex
-(./paper/main.tex
+**main.tex
+(./main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
 (/usr/share/texlive/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
@@ -121,38 +121,30 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks18
 \inpenc@posthook=\toks19
-)
-(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
 6.
-
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
-))
-(/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
-)
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip52
-
 For additional information on amsmath, use the `?' option.
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
-
 (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks20
 \ex@=\dimen174
-))
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen175
-)
-(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count290
@@ -202,10 +194,8 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks24
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
@@ -213,14 +203,11 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithmic.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithmic.sty
 Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
-
 (/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks25
 )
@@ -230,38 +217,29 @@ Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \c@ALC@depth=\count305
 \ALC@tlm=\skip55
 \algorithmicindent=\skip56
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
-
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
-
 (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen183
 \Gin@req@width=\dimen184
-)
-(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
-)
-(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
-
 (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
-
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
@@ -272,19 +250,16 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip57
 \multirow@cntb=\count306
 \multirow@dima=\skip58
 \bigstrutjot=\dimen185
-)
-(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count307
-)
-(paper/main.aux)
+) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 18.
@@ -301,7 +276,6 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
 LaTeX Font Info:    ... okay on input line 18.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
 LaTeX Font Info:    ... okay on input line 18.
-
 -- Lines per column: 56 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -320,78 +294,63 @@ LaTeX Font Info:    ... okay on input line 18.
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
-
 (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 LaTeX Font Info:    Trying to load font information for U+msa on input line 50.
 
-
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 50.
-
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf
--dist/fonts/enc/dvips/base/8r.enc}
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
+dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-<paper/framework.pdf, id=17, 517.45322pt x 247.34264pt>
-File: paper/framework.pdf Graphic file (type pdf)
-<use paper/framework.pdf>
-Package pdftex.def Info: paper/framework.pdf  used on input line 98.
+<framework.pdf, id=17, 517.45322pt x 247.34264pt>
+File: framework.pdf Graphic file (type pdf)
+<use framework.pdf>
+Package pdftex.def Info: framework.pdf  used on input line 98.
 (pdftex.def)             Requested size: 490.19843pt x 234.32124pt.
- [2] [3 <./paper/framework.pdf>]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 16
-0.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
-Underfull \hbox (badness 2409) in paragraph at lines 160--161
-[]\T1/ptm/m/n/10 The pro-to-col \T1/pcr/m/n/10 vindr_s8515_exttest_v1 \T1/ptm/m
-/n/10 pre-serves
- []
-
-<paper/data_overview.pdf, id=222, 252.945pt x 184.28851pt>
-File: paper/data_overview.pdf Graphic file (type pdf)
-<use paper/data_overview.pdf>
-Package pdftex.def Info: paper/data_overview.pdf  used on input line 168.
+[2] [3 <./framework.pdf>]
+<data_overview.pdf, id=222, 252.945pt x 184.28851pt>
+File: data_overview.pdf Graphic file (type pdf)
+<use data_overview.pdf>
+Package pdftex.def Info: data_overview.pdf  used on input line 168.
 (pdftex.def)             Requested size: 252.0pt x 183.60474pt.
-<paper/case_study.pdf, id=223, 520.34402pt x 369.29971pt>
-File: paper/case_study.pdf Graphic file (type pdf)
-<use paper/case_study.pdf>
-Package pdftex.def Info: paper/case_study.pdf  used on input line 222.
+<case_study.pdf, id=223, 520.34402pt x 369.29971pt>
+File: case_study.pdf Graphic file (type pdf)
+<use case_study.pdf>
+Package pdftex.def Info: case_study.pdf  used on input line 222.
 (pdftex.def)             Requested size: 474.71906pt x 336.93669pt.
-[4 <./paper/data_overview.pdf>]
-<paper/rq1_within_finding.pdf, id=290, 252.945pt x 177.0615pt>
-File: paper/rq1_within_finding.pdf Graphic file (type pdf)
-<use paper/rq1_within_finding.pdf>
-Package pdftex.def Info: paper/rq1_within_finding.pdf  used on input line 275.
+[4 <./data_overview.pdf>]
+<rq1_within_finding.pdf, id=289, 252.945pt x 177.0615pt>
+File: rq1_within_finding.pdf Graphic file (type pdf)
+<use rq1_within_finding.pdf>
+Package pdftex.def Info: rq1_within_finding.pdf  used on input line 275.
 (pdftex.def)             Requested size: 252.0pt x 176.40451pt.
- [5]
+[5]
 
 LaTeX Warning: Text page 6 contains only floats.
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3460) has occurred while \output is active []
 
- [6 <./paper/case_study.pdf> <./paper/rq1_within_finding.pdf>]
-<paper/rq2_gain_by_finding.pdf, id=471, 252.945pt x 158.99399pt>
-File: paper/rq2_gain_by_finding.pdf Graphic file (type pdf)
-<use paper/rq2_gain_by_finding.pdf>
-Package pdftex.def Info: paper/rq2_gain_by_finding.pdf  used on input line 312.
-
+[6 <./case_study.pdf> <./rq1_within_finding.pdf>]
+<rq2_gain_by_finding.pdf, id=470, 252.945pt x 158.99399pt>
+File: rq2_gain_by_finding.pdf Graphic file (type pdf)
+<use rq2_gain_by_finding.pdf>
+Package pdftex.def Info: rq2_gain_by_finding.pdf  used on input line 312.
 (pdftex.def)             Requested size: 252.0pt x 158.40405pt.
- [7 <./paper/rq2_gain_by_finding.pdf>]
+[7 <./rq2_gain_by_finding.pdf>]
 Underfull \hbox (badness 1365) in paragraph at lines 346--347
 []\T1/ptm/m/n/8 G. Huang, Z. Liu, L. van der Maaten, and K. Q. Wein-berger,
  []
@@ -409,20 +368,20 @@ Before submitting the final camera ready copy, remember to:
 
 [8
 
-] (paper/main.aux)
+] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4693 strings out of 468489
- 71959 string characters out of 5440513
- 513035 words of memory out of 6000000
- 33539 multiletter control sequences out of 15000+600000
- 743351 words of font info for 161 fonts, out of 8000000 for 9000
+ 4668 strings out of 468489
+ 71520 string characters out of 5440513
+ 512714 words of memory out of 6000000
+ 33520 multiletter control sequences out of 15000+600000
+ 742730 words of font info for 159 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
- 57i,11n,65p,1519b,336s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,65p,1513b,336s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texli
@@ -439,14 +398,13 @@ r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/f
 onts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
-/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.
-pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper/main.pdf (8 pages, 2017671 bytes).
+nts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/t
+imes/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (8 pages, 2007980 bytes).
 PDF statistics:
- 626 PDF objects out of 1000 (max. 8388607)
- 191 compressed objects within 2 object streams
+ 621 PDF objects out of 1000 (max. 8388607)
+ 188 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  26 words of extra memory for PDF output out of 10000 (max. 10000000)
 

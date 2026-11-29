@@ -42,16 +42,15 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Grad-CAM-Based Visual Explanation}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Location-Aware Learning Objective}{3}{}\protected@file@percent }
 \citation{nguyen2022}
-\citation{nguyen2022}
 \citation{loshchilov2019}
 \citation{zhang2018}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Setup}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset and Implementation Details}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Compared Configurations}{4}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Data overview. (a) Share of positive images per finding in the training split and the official test set (log scale). (b) Mean area of the consensus test boxes; their macro mean (3.9\%) is the EIB of a uniform map.}}{4}{}\protected@file@percent }
 \newlabel{fig:data}{{2}{4}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Setup}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset and Implementation Details}{4}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Training recipes (LR: learning rate; WD: weight decay). Every run uses AdamW, batch size 16, AMP, no augmentation, and checkpoint selection by validation macro-AUROC.}}{4}{}\protected@file@percent }
 \newlabel{tab:training-settings}{{I}{4}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Compared Configurations}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Evaluation Metrics}{4}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Classification-only ($\mathcal  {L}_{\mathrm  {cls}}$, $\lambda =0$) and guided ($\mathcal  {L}_{\mathrm  {cls}}+\lambda \mathcal  {L}_{\mathrm  {loc}}$, $\lambda =1$) models on the official test set. Rows give the mean $\pm $ standard deviation (SD) over runs. $\Delta $ is the mean paired difference (guided minus control), followed by the number of pairs with a positive difference. Drop-in: logit drop when the box is hidden, normalized by the run's logit SD. The $\lambda =0$ rows are the RQ1 baselines. Localization on 2,053 positive pairs, macro over 14 findings. References for EIB: uniform 0.039, anatomical prior 0.147.}}{5}{}\protected@file@percent }
 \newlabel{tab:main}{{II}{5}{}{table.2}{}}
@@ -77,14 +76,14 @@
 \bibcite{lanfredi2023}{6}
 \bibcite{irvin2019}{7}
 \bibcite{pham2022}{8}
+\bibcite{arun2021}{9}
+\bibcite{choe2020}{10}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces RQ2: EIB gain of the guided model per finding against the mean test box area, for Grad-CAM (a) and occlusion (b). Points: mean over the eight pairs; whiskers: $\pm 1$ SD. Orange: findings at a fixed anatomical position.}}{7}{}\protected@file@percent }
 \newlabel{fig:rq2}{{5}{7}{}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{7}{}\protected@file@percent }
 \newlabel{sec:limitations}{{VI}{7}{}{section.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
-\bibcite{arun2021}{9}
-\bibcite{choe2020}{10}
 \bibcite{wollek2023}{11}
 \bibcite{santos2025}{12}
 \bibcite{li2018gain}{13}
