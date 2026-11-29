@@ -1,0 +1,190 @@
+Evaluate test:   0%|          | 0/94 [00:00<?, ?batch/s]Evaluate test:   1%|          | 1/94 [00:02<04:35,  2.96s/batch, img/s=10.8, loss=1.2471, gpu_GB=0.55]Evaluate test:   3%|▎         | 3/94 [00:03<01:14,  1.22batch/s, img/s=30.9, loss=3.7993, gpu_GB=0.55]Evaluate test:   5%|▌         | 5/94 [00:03<00:38,  2.29batch/s, img/s=49.2, loss=3.8310, gpu_GB=0.55]Evaluate test:   7%|▋         | 7/94 [00:03<00:25,  3.40batch/s, img/s=64.9, loss=3.6155, gpu_GB=0.55]Evaluate test:  10%|▉         | 9/94 [00:03<00:20,  4.22batch/s, img/s=77.0, loss=4.3510, gpu_GB=0.55]Evaluate test:  11%|█         | 10/94 [00:03<00:19,  4.30batch/s, img/s=80.9, loss=4.0694, gpu_GB=0.55]Evaluate test:  12%|█▏        | 11/94 [00:04<00:17,  4.85batch/s, img/s=86.4, loss=4.3755, gpu_GB=0.55]Evaluate test:  13%|█▎        | 12/94 [00:04<00:16,  4.90batch/s, img/s=89.9, loss=4.1536, gpu_GB=0.55]Evaluate test:  15%|█▍        | 14/94 [00:04<00:13,  5.79batch/s, img/s=98.9, loss=4.4696, gpu_GB=0.55]Evaluate test:  16%|█▌        | 15/94 [00:04<00:12,  6.40batch/s, img/s=103.7, loss=4.3146, gpu_GB=0.55]Evaluate test:  17%|█▋        | 16/94 [00:04<00:12,  6.15batch/s, img/s=106.4, loss=4.1508, gpu_GB=0.55]Evaluate test:  18%|█▊        | 17/94 [00:04<00:11,  6.79batch/s, img/s=110.7, loss=4.2497, gpu_GB=0.55]Evaluate test:  19%|█▉        | 18/94 [00:05<00:12,  6.28batch/s, img/s=112.8, loss=4.5952, gpu_GB=0.55]Evaluate test:  20%|██        | 19/94 [00:05<00:10,  6.95batch/s, img/s=116.7, loss=4.4284, gpu_GB=0.55]Evaluate test:  21%|██▏       | 20/94 [00:05<00:11,  6.20batch/s, img/s=118.2, loss=4.3870, gpu_GB=0.55]Evaluate test:  23%|██▎       | 22/94 [00:05<00:10,  7.02batch/s, img/s=124.5, loss=4.3175, gpu_GB=0.55]Evaluate test:  26%|██▌       | 24/94 [00:05<00:09,  7.50batch/s, img/s=130.3, loss=4.1436, gpu_GB=0.55]Evaluate test:  27%|██▋       | 25/94 [00:06<00:08,  7.73batch/s, img/s=133.2, loss=4.1138, gpu_GB=0.55]Evaluate test:  28%|██▊       | 26/94 [00:06<00:09,  7.35batch/s, img/s=135.0, loss=4.0940, gpu_GB=0.55]Evaluate test:  29%|██▊       | 27/94 [00:06<00:09,  7.35batch/s, img/s=137.1, loss=4.0477, gpu_GB=0.55]Evaluate test:  30%|██▉       | 28/94 [00:06<00:09,  7.30batch/s, img/s=139.1, loss=4.0262, gpu_GB=0.55]Evaluate test:  32%|███▏      | 30/94 [00:06<00:08,  7.46batch/s, img/s=143.3, loss=4.0985, gpu_GB=0.55]Evaluate test:  34%|███▍      | 32/94 [00:06<00:08,  7.14batch/s, img/s=146.3, loss=4.0179, gpu_GB=0.55]Evaluate test:  36%|███▌      | 34/94 [00:07<00:08,  7.19batch/s, img/s=149.5, loss=4.3256, gpu_GB=0.55]Evaluate test:  37%|███▋      | 35/94 [00:07<00:07,  7.50batch/s, img/s=151.6, loss=4.4490, gpu_GB=0.55]Evaluate test:  38%|███▊      | 36/94 [00:07<00:08,  7.07batch/s, img/s=152.5, loss=4.4078, gpu_GB=0.55]Evaluate test:  39%|███▉      | 37/94 [00:07<00:07,  7.19batch/s, img/s=154.0, loss=4.4371, gpu_GB=0.55]Evaluate test:  40%|████      | 38/94 [00:07<00:08,  6.86batch/s, img/s=154.8, loss=4.4225, gpu_GB=0.55]Evaluate test:  41%|████▏     | 39/94 [00:07<00:07,  7.36batch/s, img/s=156.7, loss=4.3746, gpu_GB=0.55]Evaluate test:  43%|████▎     | 40/94 [00:08<00:08,  6.56batch/s, img/s=156.9, loss=4.5392, gpu_GB=0.55]Evaluate test:  45%|████▍     | 42/94 [00:08<00:07,  6.92batch/s, img/s=159.5, loss=4.5158, gpu_GB=0.55]Evaluate test:  47%|████▋     | 44/94 [00:08<00:07,  6.84batch/s, img/s=161.4, loss=4.5347, gpu_GB=0.55]Evaluate test:  49%|████▉     | 46/94 [00:08<00:06,  7.22batch/s, img/s=164.0, loss=4.4787, gpu_GB=0.55]Evaluate test:  51%|█████     | 48/94 [00:09<00:06,  7.03batch/s, img/s=165.7, loss=4.4689, gpu_GB=0.55]Evaluate test:  53%|█████▎    | 50/94 [00:09<00:06,  6.92batch/s, img/s=167.2, loss=4.4715, gpu_GB=0.55]Evaluate test:  54%|█████▍    | 51/94 [00:09<00:05,  7.33batch/s, img/s=168.7, loss=4.6418, gpu_GB=0.55]Evaluate test:  55%|█████▌    | 52/94 [00:09<00:06,  6.28batch/s, img/s=167.8, loss=4.6598, gpu_GB=0.55]Evaluate test:  56%|█████▋    | 53/94 [00:10<00:06,  6.78batch/s, img/s=169.2, loss=4.6041, gpu_GB=0.55]Evaluate test:  57%|█████▋    | 54/94 [00:10<00:06,  6.06batch/s, img/s=168.7, loss=4.6077, gpu_GB=0.55]Evaluate test:  60%|█████▉    | 56/94 [00:10<00:06,  6.10batch/s, img/s=169.6, loss=4.6018, gpu_GB=0.55]Evaluate test:  61%|██████    | 57/94 [00:10<00:05,  6.47batch/s, img/s=170.6, loss=4.5985, gpu_GB=0.55]Evaluate test:  62%|██████▏   | 58/94 [00:10<00:06,  5.79batch/s, img/s=170.0, loss=4.5580, gpu_GB=0.55]Evaluate test:  63%|██████▎   | 59/94 [00:11<00:05,  6.23batch/s, img/s=170.9, loss=4.5329, gpu_GB=0.55]Evaluate test:  64%|██████▍   | 60/94 [00:11<00:05,  5.77batch/s, img/s=170.6, loss=4.5900, gpu_GB=0.55]Evaluate test:  65%|██████▍   | 61/94 [00:11<00:05,  6.18batch/s, img/s=171.5, loss=4.6325, gpu_GB=0.55]Evaluate test:  66%|██████▌   | 62/94 [00:11<00:05,  5.57batch/s, img/s=170.9, loss=4.5856, gpu_GB=0.55]Evaluate test:  67%|██████▋   | 63/94 [00:11<00:04,  6.36batch/s, img/s=172.1, loss=4.5886, gpu_GB=0.55]Evaluate test:  68%|██████▊   | 64/94 [00:11<00:05,  5.46batch/s, img/s=171.3, loss=4.5308, gpu_GB=0.55]Evaluate test:  70%|███████   | 66/94 [00:12<00:04,  6.01batch/s, img/s=172.4, loss=4.4791, gpu_GB=0.55]Evaluate test:  71%|███████▏  | 67/94 [00:12<00:04,  6.57batch/s, img/s=173.5, loss=4.4678, gpu_GB=0.55]Evaluate test:  72%|███████▏  | 68/94 [00:12<00:04,  5.75batch/s, img/s=172.8, loss=4.4485, gpu_GB=0.55]Evaluate test:  74%|███████▍  | 70/94 [00:12<00:03,  6.04batch/s, img/s=173.6, loss=4.3952, gpu_GB=0.55]Evaluate test:  76%|███████▌  | 71/94 [00:13<00:03,  6.62batch/s, img/s=174.7, loss=4.4434, gpu_GB=0.55]Evaluate test:  77%|███████▋  | 72/94 [00:13<00:03,  5.74batch/s, img/s=173.9, loss=4.3908, gpu_GB=0.55]Evaluate test:  79%|███████▊  | 74/94 [00:13<00:03,  5.98batch/s, img/s=174.6, loss=4.3297, gpu_GB=0.55]Evaluate test:  80%|███████▉  | 75/94 [00:13<00:02,  6.47batch/s, img/s=175.5, loss=4.2998, gpu_GB=0.55]Evaluate test:  81%|████████  | 76/94 [00:13<00:03,  5.60batch/s, img/s=174.6, loss=4.3019, gpu_GB=0.55]Evaluate test:  83%|████████▎ | 78/94 [00:14<00:02,  5.70batch/s, img/s=174.9, loss=4.3264, gpu_GB=0.55]Evaluate test:  85%|████████▌ | 80/94 [00:14<00:02,  6.06batch/s, img/s=175.8, loss=4.3513, gpu_GB=0.55]Evaluate test:  86%|████████▌ | 81/94 [00:14<00:01,  6.60batch/s, img/s=176.7, loss=4.3121, gpu_GB=0.55]Evaluate test:  87%|████████▋ | 82/94 [00:14<00:01,  6.10batch/s, img/s=176.5, loss=4.3313, gpu_GB=0.55]Evaluate test:  88%|████████▊ | 83/94 [00:14<00:01,  6.53batch/s, img/s=177.2, loss=4.3026, gpu_GB=0.55]Evaluate test:  89%|████████▉ | 84/94 [00:15<00:01,  6.00batch/s, img/s=176.9, loss=4.2760, gpu_GB=0.55]Evaluate test:  91%|█████████▏| 86/94 [00:15<00:01,  6.68batch/s, img/s=178.1, loss=4.4124, gpu_GB=0.55]Evaluate test:  94%|█████████▎| 88/94 [00:15<00:00,  6.57batch/s, img/s=178.6, loss=4.4358, gpu_GB=0.55]Evaluate test:  96%|█████████▌| 90/94 [00:16<00:00,  6.78batch/s, img/s=179.5, loss=4.4458, gpu_GB=0.55]Evaluate test:  98%|█████████▊| 92/94 [00:16<00:00,  6.80batch/s, img/s=180.3, loss=4.4527, gpu_GB=0.55]Evaluate test: 100%|██████████| 94/94 [00:16<00:00,  6.80batch/s, img/s=180.4, loss=4.4261, gpu_GB=0.55]Evaluate test: 100%|██████████| 94/94 [00:16<00:00,  5.65batch/s, img/s=180.4, loss=4.4261, gpu_GB=0.55]
+{
+  "per_class": [
+    {
+      "finding": "Aortic enlargement",
+      "threshold": 0.7626953125,
+      "auroc": 0.8639110529758012,
+      "average_precision": 0.30711151770444284,
+      "precision": 0.3384615384615385,
+      "recall": 0.5,
+      "f1": 0.4036697247706422,
+      "positive_count": 220,
+      "negative_count": 2780
+    },
+    {
+      "finding": "Atelectasis",
+      "threshold": 0.9833984375,
+      "auroc": 0.8126027517517678,
+      "average_precision": 0.11452912422883893,
+      "precision": 0.21052631578947367,
+      "recall": 0.046511627906976744,
+      "f1": 0.0761904761904762,
+      "positive_count": 86,
+      "negative_count": 2914
+    },
+    {
+      "finding": "Calcification",
+      "threshold": 0.9775390625,
+      "auroc": 0.8223661006238473,
+      "average_precision": 0.2023216065354737,
+      "precision": 0.34375,
+      "recall": 0.05670103092783505,
+      "f1": 0.09734513274336283,
+      "positive_count": 194,
+      "negative_count": 2806
+    },
+    {
+      "finding": "Cardiomegaly",
+      "threshold": 0.798828125,
+      "auroc": 0.932402025690333,
+      "average_precision": 0.6594569440801333,
+      "precision": 0.6366782006920415,
+      "recall": 0.5954692556634305,
+      "f1": 0.6153846153846154,
+      "positive_count": 309,
+      "negative_count": 2691
+    },
+    {
+      "finding": "Consolidation",
+      "threshold": 0.681640625,
+      "auroc": 0.8868568497474747,
+      "average_precision": 0.3654545718128345,
+      "precision": 0.3380281690140845,
+      "recall": 0.5,
+      "f1": 0.40336134453781514,
+      "positive_count": 96,
+      "negative_count": 2904
+    },
+    {
+      "finding": "ILD",
+      "threshold": 0.97900390625,
+      "auroc": 0.8706124961125703,
+      "average_precision": 0.3972424000157315,
+      "precision": 0.625,
+      "recall": 0.09049773755656108,
+      "f1": 0.15810276679841898,
+      "positive_count": 221,
+      "negative_count": 2779
+    },
+    {
+      "finding": "Infiltration",
+      "threshold": 0.9765625,
+      "auroc": 0.9205355259148128,
+      "average_precision": 0.2241163391848504,
+      "precision": 0.2717391304347826,
+      "recall": 0.43103448275862066,
+      "f1": 0.3333333333333333,
+      "positive_count": 58,
+      "negative_count": 2942
+    },
+    {
+      "finding": "Lung Opacity",
+      "threshold": 0.8896484375,
+      "auroc": 0.8537298321248938,
+      "average_precision": 0.12943894829502475,
+      "precision": 0.16326530612244897,
+      "recall": 0.19047619047619047,
+      "f1": 0.17582417582417584,
+      "positive_count": 84,
+      "negative_count": 2916
+    },
+    {
+      "finding": "Nodule/Mass",
+      "threshold": 0.89013671875,
+      "auroc": 0.7979091552922997,
+      "average_precision": 0.2434211743719746,
+      "precision": 0.3125,
+      "recall": 0.14204545454545456,
+      "f1": 0.1953125,
+      "positive_count": 176,
+      "negative_count": 2824
+    },
+    {
+      "finding": "Other lesion",
+      "threshold": 0.8330078125,
+      "auroc": 0.8357195677322048,
+      "average_precision": 0.1581809805833225,
+      "precision": 0.21008403361344538,
+      "recall": 0.26595744680851063,
+      "f1": 0.2347417840375587,
+      "positive_count": 94,
+      "negative_count": 2906
+    },
+    {
+      "finding": "Pleural effusion",
+      "threshold": 0.85009765625,
+      "auroc": 0.9652705665166725,
+      "average_precision": 0.72266508953665,
+      "precision": 0.6862745098039216,
+      "recall": 0.6306306306306306,
+      "f1": 0.6572769953051644,
+      "positive_count": 111,
+      "negative_count": 2889
+    },
+    {
+      "finding": "Pleural thickening",
+      "threshold": 0.802734375,
+      "auroc": 0.8799826101133061,
+      "average_precision": 0.3337132852697027,
+      "precision": 0.35555555555555557,
+      "recall": 0.378698224852071,
+      "f1": 0.3667621776504298,
+      "positive_count": 169,
+      "negative_count": 2831
+    },
+    {
+      "finding": "Pneumothorax",
+      "threshold": 0.98193359375,
+      "auroc": 0.9279007377598927,
+      "average_precision": 0.17887814626285325,
+      "precision": 0.5,
+      "recall": 0.05555555555555555,
+      "f1": 0.1,
+      "positive_count": 18,
+      "negative_count": 2982
+    },
+    {
+      "finding": "Pulmonary fibrosis",
+      "threshold": 0.87744140625,
+      "auroc": 0.83881482536334,
+      "average_precision": 0.37918040861958197,
+      "precision": 0.42990654205607476,
+      "recall": 0.423963133640553,
+      "f1": 0.42691415313225056,
+      "positive_count": 217,
+      "negative_count": 2783
+    }
+  ],
+  "macro_auroc": 0.8720438641228012,
+  "macro_average_precision": 0.31540789546438674,
+  "macro_precision": 0.38726923582452616,
+  "macro_recall": 0.30768148366588505,
+  "macro_f1": 0.3031585128363031,
+  "split": "test",
+  "decision_thresholds": {
+    "Aortic enlargement": 0.7626953125,
+    "Atelectasis": 0.9833984375,
+    "Calcification": 0.9775390625,
+    "Cardiomegaly": 0.798828125,
+    "Consolidation": 0.681640625,
+    "ILD": 0.97900390625,
+    "Infiltration": 0.9765625,
+    "Lung Opacity": 0.8896484375,
+    "Nodule/Mass": 0.89013671875,
+    "Other lesion": 0.8330078125,
+    "Pleural effusion": 0.85009765625,
+    "Pleural thickening": 0.802734375,
+    "Pneumothorax": 0.98193359375,
+    "Pulmonary fibrosis": 0.87744140625
+  },
+  "threshold_source": "checkpoint",
+  "threshold_strategy": "per_class_max_f1",
+  "loss": 4.426144933064779,
+  "num_images": 3000,
+  "elapsed_seconds": 16.62859603900006,
+  "images_per_second": 180.41210412255595,
+  "peak_gpu_memory_gb": 0.5538101196289062,
+  "peak_gpu_memory_allocated_gb": 0.5538101196289062,
+  "peak_gpu_memory_reserved_gb": 0.685546875
+}

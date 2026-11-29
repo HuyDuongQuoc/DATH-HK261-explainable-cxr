@@ -1,0 +1,71 @@
+{
+  "model": "resnet50",
+  "checkpoint": "outputs/rerun/runs/r50_l1_soft_s44/ckpt/best.pt",
+  "iou_threshold": 0.3,
+  "iou_threshold_selected_on": "fixed (--iou-threshold)",
+  "iou_threshold_best_on_validation": null,
+  "method": "occlusion",
+  "occlusion": {
+    "patch": 32,
+    "stride": 32
+  },
+  "box_occlusion": true,
+  "prior": "outputs/priors/train_union_prior.npz",
+  "validation_mean_iou_by_threshold": null,
+  "max_images": null,
+  "test_only": true,
+  "test": {
+    "split": "external_test",
+    "n_pairs": 2053,
+    "macro_pointing_hit_rate": 0.3052736198843635,
+    "macro_eib": 0.14940223935827554,
+    "macro_iou": 0.14762028400150465,
+    "iou_column": "iou@0.30",
+    "macro": {
+      "pointing_hit_rate": 0.3052736198843635,
+      "eib": 0.14940223935827554,
+      "box_area": 0.03931564087641746,
+      "eib_over_area": 4.1014911234091835,
+      "iou_mean": 0.10664422630241392,
+      "prior_eib": 0.14708792424901893,
+      "prior_hit": 0.23345399625661448,
+      "eib_minus_prior": 0.002314315109256599,
+      "prior_corr": 0.23989030822338525,
+      "drop_inside": 1.8334602640216677,
+      "drop_outside": -2.4661040717695117,
+      "iou": 0.14762028400150465
+    },
+    "bootstrap_ci_by_image": {
+      "pointing_hit": {
+        "estimate": 0.3052736198843635,
+        "ci_low": 0.2812480309272292,
+        "ci_high": 0.32951006545804984,
+        "n_boot": 1000
+      },
+      "eib": {
+        "estimate": 0.14940223935827554,
+        "ci_low": 0.14175582301533404,
+        "ci_high": 0.1570747211734878,
+        "n_boot": 1000
+      },
+      "eib_over_area": {
+        "estimate": 4.101491123409182,
+        "ci_low": 3.8846940851983587,
+        "ci_high": 4.325977415165259,
+        "n_boot": 1000
+      },
+      "eib_minus_prior": {
+        "estimate": 0.002314315109256599,
+        "ci_low": -0.004614095495774431,
+        "ci_high": 0.009633643710432297,
+        "n_boot": 1000
+      },
+      "iou_mean": {
+        "estimate": 0.10664422630241395,
+        "ci_low": 0.10118591863350021,
+        "ci_high": 0.11211682595429207,
+        "n_boot": 1000
+      }
+    }
+  }
+}

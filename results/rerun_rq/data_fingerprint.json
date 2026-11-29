@@ -1,0 +1,14 @@
+{
+  "labels": {
+    "train": "43f676cb2d0ecce695f2216e9c42b0cd5bda5cdad4fb4a3a0408926ef0eac440",
+    "val": "1a68fd7c3e0a876b5c96c9be76759d6c63ed8cf654d0e59c2c20a0fcec2d017d",
+    "test": "4e55ecc11c39dab93d8e9d9c8d43d4858dde08196d94345b5a5eaa24938ea871"
+  },
+  "test_boxes": "8fb0091c87668dc8574b5811d600665c9d6420315660e4ff3a9dc51b9066d73d",
+  "train_pixels": "5eeb29de466f01f21c798baceff53e76782de79fa1352e850a7f227b6fc3d199",
+  "train_masks": "23084f4d155abdbda1c54a4a5a2408e19c592c3295be701b216a030c12c062a8",
+  "val_pixels": "74f3cd908b1f8fab00474f97fa0b60deebcc56d5dd100e8391da63fef0b13a10",
+  "val_masks": "aa0fe9d6244d9ae148f319e1ee79e9a34ce180c7ff19270c478417a144c0aa9a",
+  "test_pixels": "faddec002dfa9a1fdab9c42745df41b9990f91d7ec324eddbe4ce69497bc1062",
+  "test_masks": "c14e4dacf78db126889759efde14dda63206f173db551be7a4bcf9fe1a5e909a"
+}

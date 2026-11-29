@@ -1,0 +1,5 @@
+=== [d121_base_s44] gpu=default 2026-11-28T23:44:44+07:00
+JOB OK: d121_base_s44
+=== [d121_l1_s44] gpu=default 2026-11-29T00:28:36+07:00
+JOB OK: d121_l1_s44
+QUEUE DONE 2026-11-29T01:41:58+07:00 status=0

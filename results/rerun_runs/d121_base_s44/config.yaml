@@ -1,0 +1,3 @@
+model:
+  name: densenet121
+seed: 44

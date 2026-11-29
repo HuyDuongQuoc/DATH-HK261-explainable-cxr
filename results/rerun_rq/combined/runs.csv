@@ -1,0 +1,17 @@
+run,model,arch,lambda,variant,dilated,seed,source,path
+d121_base_s42,densenet121,DenseNet-121,0.0,baseline,False,42,default,outputs/rerun/combined/d121_base_s42
+d121_base_s43,densenet121,DenseNet-121,0.0,baseline,False,43,default,outputs/rerun/combined/d121_base_s43
+d121_base_s44,densenet121,DenseNet-121,0.0,baseline,False,44,default,outputs/rerun/combined/d121_base_s44
+d121_l1_s42,densenet121,DenseNet-121,1.0,union-softplus,False,42,default,outputs/rerun/combined/d121_l1_s42
+d121_l1_s43,densenet121,DenseNet-121,1.0,union-softplus,False,43,default,outputs/rerun/combined/d121_l1_s43
+d121_l1_s44,densenet121,DenseNet-121,1.0,union-softplus,False,44,default,outputs/rerun/combined/d121_l1_s44
+r50_base_s42,resnet50,ResNet-50,0.0,baseline,False,42,default,outputs/rerun/combined/r50_base_s42
+r50_base_s43,resnet50,ResNet-50,0.0,baseline,False,43,default,outputs/rerun/combined/r50_base_s43
+r50_base_s44,resnet50,ResNet-50,0.0,baseline,False,44,default,outputs/rerun/combined/r50_base_s44
+r50_l1_s42,resnet50,ResNet-50,1.0,union-softplus,False,42,default,outputs/rerun/combined/r50_l1_s42
+r50_l1_s43,resnet50,ResNet-50,1.0,union-softplus,False,43,default,outputs/rerun/combined/r50_l1_s43
+r50_l1_s44,resnet50,ResNet-50,1.0,union-softplus,False,44,default,outputs/rerun/combined/r50_l1_s44
+vit_gap_ft_base_s42,vit_b_16_gap,ViT-B/16 (GAP),0.0,baseline,False,42,default,outputs/rerun/combined/vit_gap_ft_base_s42
+vit_gap_ft_base_s43,vit_b_16_gap,ViT-B/16 (GAP),0.0,baseline,False,43,default,outputs/rerun/combined/vit_gap_ft_base_s43
+vit_gap_ft_l1_s42,vit_b_16_gap,ViT-B/16 (GAP),1.0,union-softplus,False,42,default,outputs/rerun/combined/vit_gap_ft_l1_s42
+vit_gap_ft_l1_s43,vit_b_16_gap,ViT-B/16 (GAP),1.0,union-softplus,False,43,default,outputs/rerun/combined/vit_gap_ft_l1_s43

@@ -1,0 +1,18 @@
+{
+  "image_id": "442c07cd30e5e5acb538377be3dd4051",
+  "finding": "Aortic enlargement",
+  "split": "train",
+  "readers": 3,
+  "base": {
+    "run": "outputs/rerun/runs/r50_base_s42",
+    "probability": 0.8762337565422058,
+    "in_box_energy_ratio": 0.2240823656320572,
+    "L_loc": 0.775917649269104
+  },
+  "guided": {
+    "run": "outputs/rerun/runs/r50_l1_s42",
+    "probability": 0.9949310421943665,
+    "in_box_energy_ratio": 0.7767359614372253,
+    "L_loc": 0.22326403856277466
+  }
+}

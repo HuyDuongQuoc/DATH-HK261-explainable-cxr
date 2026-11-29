@@ -1,0 +1,224 @@
+{
+  "per_class": [
+    {
+      "finding": "Aortic enlargement",
+      "threshold": 0.7144980430603027,
+      "auroc": 0.9825728637800555,
+      "average_precision": 0.9249909809658268,
+      "precision": 0.8651026392961877,
+      "recall": 0.8380681818181818,
+      "f1": 0.8513708513708513,
+      "positive_count": 352,
+      "negative_count": 1898
+    },
+    {
+      "finding": "Atelectasis",
+      "threshold": 0.9912436008453369,
+      "auroc": 0.9833482142857143,
+      "average_precision": 0.43121712508964544,
+      "precision": 0.45454545454545453,
+      "recall": 0.5,
+      "f1": 0.47619047619047616,
+      "positive_count": 10,
+      "negative_count": 2240
+    },
+    {
+      "finding": "Calcification",
+      "threshold": 0.8934668302536011,
+      "auroc": 0.9325569384048916,
+      "average_precision": 0.29469281318034063,
+      "precision": 0.391304347826087,
+      "recall": 0.3333333333333333,
+      "f1": 0.36,
+      "positive_count": 27,
+      "negative_count": 2223
+    },
+    {
+      "finding": "Cardiomegaly",
+      "threshold": 0.8196752071380615,
+      "auroc": 0.9854332145682677,
+      "average_precision": 0.9032009728354135,
+      "precision": 0.804635761589404,
+      "recall": 0.8901098901098901,
+      "f1": 0.8452173913043478,
+      "positive_count": 273,
+      "negative_count": 1977
+    },
+    {
+      "finding": "Consolidation",
+      "threshold": 0.9282060861587524,
+      "auroc": 0.9747859418558343,
+      "average_precision": 0.29097200231694464,
+      "precision": 0.34146341463414637,
+      "recall": 0.7777777777777778,
+      "f1": 0.4745762711864407,
+      "positive_count": 18,
+      "negative_count": 2232
+    },
+    {
+      "finding": "ILD",
+      "threshold": 0.8856095671653748,
+      "auroc": 0.9476386638292889,
+      "average_precision": 0.33780403942528203,
+      "precision": 0.30612244897959184,
+      "recall": 0.6521739130434783,
+      "f1": 0.4166666666666667,
+      "positive_count": 23,
+      "negative_count": 2227
+    },
+    {
+      "finding": "Infiltration",
+      "threshold": 0.944604218006134,
+      "auroc": 0.9816685189482299,
+      "average_precision": 0.5216080787003259,
+      "precision": 0.4727272727272727,
+      "recall": 0.7027027027027027,
+      "f1": 0.5652173913043478,
+      "positive_count": 37,
+      "negative_count": 2213
+    },
+    {
+      "finding": "Lung Opacity",
+      "threshold": 0.7073909044265747,
+      "auroc": 0.9536270362703627,
+      "average_precision": 0.5449647472391219,
+      "precision": 0.4728682170542636,
+      "recall": 0.7439024390243902,
+      "f1": 0.5781990521327014,
+      "positive_count": 82,
+      "negative_count": 2168
+    },
+    {
+      "finding": "Nodule/Mass",
+      "threshold": 0.8911593556404114,
+      "auroc": 0.9460350076103501,
+      "average_precision": 0.4328187379164022,
+      "precision": 0.4186046511627907,
+      "recall": 0.6,
+      "f1": 0.4931506849315068,
+      "positive_count": 60,
+      "negative_count": 2190
+    },
+    {
+      "finding": "Other lesion",
+      "threshold": 0.864842414855957,
+      "auroc": 0.9108221163802029,
+      "average_precision": 0.2388831201556602,
+      "precision": 0.24489795918367346,
+      "recall": 0.43636363636363634,
+      "f1": 0.3137254901960784,
+      "positive_count": 55,
+      "negative_count": 2195
+    },
+    {
+      "finding": "Pleural effusion",
+      "threshold": 0.6080058217048645,
+      "auroc": 0.9871828062034437,
+      "average_precision": 0.7622907773624817,
+      "precision": 0.7184466019417476,
+      "recall": 0.7789473684210526,
+      "f1": 0.7474747474747475,
+      "positive_count": 95,
+      "negative_count": 2155
+    },
+    {
+      "finding": "Pleural thickening",
+      "threshold": 0.7733203768730164,
+      "auroc": 0.9524223880437988,
+      "average_precision": 0.6146532431560843,
+      "precision": 0.6201550387596899,
+      "recall": 0.6015037593984962,
+      "f1": 0.6106870229007634,
+      "positive_count": 133,
+      "negative_count": 2117
+    },
+    {
+      "finding": "Pneumothorax",
+      "threshold": 0.9669943451881409,
+      "auroc": 0.9886819803746655,
+      "average_precision": 0.581853700342811,
+      "precision": 0.8,
+      "recall": 0.5,
+      "f1": 0.6153846153846154,
+      "positive_count": 8,
+      "negative_count": 2242
+    },
+    {
+      "finding": "Pulmonary fibrosis",
+      "threshold": 0.6329225301742554,
+      "auroc": 0.9491960192120085,
+      "average_precision": 0.6412368876663465,
+      "precision": 0.5795454545454546,
+      "recall": 0.6666666666666666,
+      "f1": 0.6200607902735562,
+      "positive_count": 153,
+      "negative_count": 2097
+    }
+  ],
+  "macro_auroc": 0.9625694078405082,
+  "macro_average_precision": 0.537227659025192,
+  "macro_precision": 0.5350299473032688,
+  "macro_recall": 0.6443964049042574,
+  "macro_f1": 0.56913724652265,
+  "val_loss": 1.3985192781554328,
+  "checkpoint_epoch": 10,
+  "checkpoint_file": "best.pt",
+  "selection_metric": "macro_auroc",
+  "selection_score": 0.9625694078405082,
+  "decision_thresholds": {
+    "Aortic enlargement": 0.7144980430603027,
+    "Atelectasis": 0.9912436008453369,
+    "Calcification": 0.8934668302536011,
+    "Cardiomegaly": 0.8196752071380615,
+    "Consolidation": 0.9282060861587524,
+    "ILD": 0.8856095671653748,
+    "Infiltration": 0.944604218006134,
+    "Lung Opacity": 0.7073909044265747,
+    "Nodule/Mass": 0.8911593556404114,
+    "Other lesion": 0.864842414855957,
+    "Pleural effusion": 0.6080058217048645,
+    "Pleural thickening": 0.7733203768730164,
+    "Pneumothorax": 0.9669943451881409,
+    "Pulmonary fibrosis": 0.6329225301742554
+  },
+  "threshold_strategy": "per_class_max_f1",
+  "threshold_validation_manifest_sha256": "9521367c0795b8d8f58ee9142867828cf03715c98bb7b2703bd912bd0aa825d6",
+  "amp_enabled": true,
+  "loss_protocol": {
+    "name": "weighted_bce",
+    "positive_weight": {
+      "mode": "raw_ratio",
+      "max_value": null
+    }
+  },
+  "training_protocol": {
+    "batch_size": 16,
+    "validation_batch_size": 32,
+    "num_workers": 2,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "amp_enabled": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "augmentation_protocol": {
+      "enabled": false,
+      "config": null
+    },
+    "loss_protocol": {
+      "name": "weighted_bce",
+      "positive_weight": {
+        "mode": "raw_ratio",
+        "max_value": null
+      }
+    },
+    "monitor": "macro_auroc",
+    "localization_loss": {
+      "lambda_loc": 1.0,
+      "mask": "union_masks"
+    }
+  },
+  "split_assignment_sha256": "bc9d6032e28bf3dda1992bf3c37617d05dce620da77cf6529face77835f94702",
+  "data_protocol_id": "vindr_s8515_exttest_v1",
+  "val_seconds": 71.54824092999934,
+  "val_images_per_second": 31.44731401854216
+}

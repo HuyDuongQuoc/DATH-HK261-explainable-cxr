@@ -1,0 +1,4 @@
+run,model,arch,lambda,variant,dilated,seed,source,path
+r50_base_s44,resnet50,ResNet-50,0.0,baseline,False,44,default,outputs/rerun/ablation/r50_base_s44
+r50_l1_majority_s44,resnet50,ResNet-50,1.0,majority-softplus,False,44,default,outputs/rerun/ablation/r50_l1_majority_s44
+r50_l1_soft_s44,resnet50,ResNet-50,1.0,soft-softplus,False,44,default,outputs/rerun/ablation/r50_l1_soft_s44
