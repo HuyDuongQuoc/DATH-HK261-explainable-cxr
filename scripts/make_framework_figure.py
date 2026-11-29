@@ -31,6 +31,23 @@ PANEL_BG, PANEL_EDGE = "#f6f5f2", "#d6d4ce"
 W, H = 100, 47.8
 
 
+CANVA = "--canva" in __import__("sys").argv  # plain-text math for tools without TeX math fonts
+
+
+def plain(text):
+    """Turn the mathtext used in this figure into plain Unicode (for Canva import)."""
+    import re
+    if not CANVA:
+        return text
+    for a, b in [("\\mathcal{L}", "L"), ("\\lambda", "λ"), ("\\sigma", "σ"), ("\\Delta", "Δ"),
+                 ("\\geq", "≥"), ("\\times", "×"), ("\\cdot", "·"), ("\\,", " "), ("\\sum_s", "Σ"),
+                 ("\\mathrm{mean}", "mean"), ("\\mathrm{softplus}", "softplus")]:
+        text = text.replace(a, b)
+    text = re.sub(r"\\mathrm\{([^}]*)\}", r"\1", text)
+    text = re.sub(r"_\{([^}]*)\}", r"_\1", text)
+    return text.replace("$", "")
+
+
 def setup():
     plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman", "DejaVu Serif"],
                          "font.size": 7, "mathtext.fontset": "stix"})
@@ -46,13 +63,13 @@ def setup():
 def panel(ax, x0, y0, x1, y1, title):
     ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.8",
                                 facecolor=PANEL_BG, edgecolor=PANEL_EDGE, linewidth=0.7, zorder=0))
-    ax.text(x0 + 0.8, y1 - 0.7, title, fontsize=7.5, fontweight="bold", color=INK, va="top", ha="left")
+    ax.text(x0 + 0.8, y1 - 0.7, plain(title), fontsize=7.5, fontweight="bold", color=INK, va="top", ha="left")
 
 
 def box(ax, x0, y0, x1, y1, text, edge=LINE, lw=0.8, size=6.6, weight="normal", fill="white"):
     ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.5",
                                 facecolor=fill, edgecolor=edge, linewidth=lw, zorder=2))
-    ax.text((x0 + x1) / 2, (y0 + y1) / 2, text, fontsize=size, color=INK, ha="center", va="center",
+    ax.text((x0 + x1) / 2, (y0 + y1) / 2, plain(text), fontsize=size, color=INK, ha="center", va="center",
             linespacing=1.25, fontweight=weight, zorder=3)
 
 
@@ -62,7 +79,7 @@ def image(ax, path, x0, y0, size, label=None, label_below=True, edge=None):
     ax.add_patch(Rectangle((x0, y0), size, size, fill=False, edgecolor=edge or PANEL_EDGE, linewidth=0.6, zorder=3))
     if label:
         y = y0 - 0.45 if label_below else y0 + size + 0.45
-        ax.text(x0 + size / 2, y, label, fontsize=6.3, color=INK, ha="center",
+        ax.text(x0 + size / 2, y, plain(label), fontsize=6.3, color=INK, ha="center",
                 va="top" if label_below else "bottom", linespacing=1.15)
 
 
@@ -75,7 +92,7 @@ def arrow(ax, points, colour=LINE, lw=0.9, label=None, label_at=None, label_ha="
                 zorder=4)
     if label:
         lx, ly = label_at
-        ax.text(lx, ly, label, fontsize=6.3, color=colour if colour != LINE else MUTED, ha=label_ha, va="center",
+        ax.text(lx, ly, plain(label), fontsize=6.3, color=colour if colour != LINE else MUTED, ha=label_ha, va="center",
                 zorder=5, bbox=dict(facecolor=PANEL_BG, edgecolor="none", pad=0.3))
 
 
@@ -92,7 +109,7 @@ def main():
     image(ax, TRAIN / "t2_readers.png", 1.6, 28.6, 10.5, "three readers'\nboxes")
     box(ax, 14.6, 36.2, 24.6, 41.6, "label $y_c$\nmajority vote\n($\\geq$2 of 3 readers)", edge=BLUE, lw=1.0)
     image(ax, TRAIN / "t3_union_U.png", 16.6, 26.6, 6.2, None)
-    ax.text(23.2, 29.7, "union\nmask $U$", fontsize=6.3, color=INK, ha="left", va="center", linespacing=1.15)
+    ax.text(23.2, 29.7, plain("union\nmask $U$"), fontsize=6.3, color=INK, ha="left", va="center", linespacing=1.15)
     arrow(ax, [(12.1, 36.5), (13.3, 36.5), (13.3, 38.9), (14.6, 38.9)])
     arrow(ax, [(12.1, 32.5), (13.3, 32.5), (13.3, 29.7), (16.6, 29.7)])
 
@@ -112,7 +129,7 @@ def main():
     box(ax, 84.6, 36.6, 98.6, 43.4, "$\\mathcal{L}=\\mathcal{L}_{\\mathrm{cls}}+\\lambda\\,\\mathcal{L}_{\\mathrm{loc}}$\n"
         "$\\lambda=0$: control\n$\\lambda=1$: guided", lw=1.1, weight="normal")
     image(ax, TRAIN / "t5_energy_E_guided.png", 84.6, 25.4, 8.2, None)
-    ax.text(93.4, 29.5, "$E$ and $U$\n(guided)", fontsize=6.3, color=INK, ha="left", va="center", linespacing=1.15)
+    ax.text(93.4, 29.5, plain("$E$ and $U$\n(guided)"), fontsize=6.3, color=INK, ha="left", va="center", linespacing=1.15)
     arrow(ax, [(81.8, 40.0), (84.6, 40.0)], colour=BLUE)
     arrow(ax, [(81.8, 30.0), (83.2, 30.0), (83.2, 38.2), (84.6, 38.2)], colour=ORANGE)
     # inputs from the model
@@ -153,6 +170,10 @@ def main():
           label="trained checkpoint", label_at=(58.0, 23.3))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    if CANVA:
+        fig.savefig(OUT.parent / "framework_canva_import.pdf")
+        print("saved", OUT.parent / "framework_canva_import.pdf")
+        return
     fig.savefig(OUT.with_suffix(".pdf"))
     fig.savefig(OUT.with_suffix(".png"), dpi=220)
     with plt.rc_context({"svg.fonttype": "none"}):  # keep text editable in Inkscape/Figma
